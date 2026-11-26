@@ -1,0 +1,37 @@
+{
+ "hook": "90% fail this quiz",
+ "cta": "Comment your score!",
+ "seed": 3,
+ "questions": [
+  {
+   "q": "Which country has the most people?",
+   "options": [
+    "USA",
+    "China",
+    "India"
+   ],
+   "answer": 2,
+   "fact": "India passed China in 2023"
+  },
+  {
+   "q": "How many continents are there?",
+   "options": [
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "fact": "Asia is the biggest one"
+  },
+  {
+   "q": "What's the smallest planet?",
+   "options": [
+    "Mercury",
+    "Mars",
+    "Pluto"
+   ],
+   "answer": 0,
+   "fact": "Pluto isn't a planet anymore!"
+  }
+ ]
+}

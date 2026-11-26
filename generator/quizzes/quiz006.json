@@ -1,0 +1,37 @@
+{
+ "hook": "Beat the timer!",
+ "cta": "Comment your score!",
+ "seed": 5,
+ "questions": [
+  {
+   "q": "What's the capital of Australia?",
+   "options": [
+    "Sydney",
+    "Canberra",
+    "Melbourne"
+   ],
+   "answer": 1,
+   "fact": "Not Sydney!"
+  },
+  {
+   "q": "Which planet is closest to the Sun?",
+   "options": [
+    "Venus",
+    "Earth",
+    "Mercury"
+   ],
+   "answer": 2,
+   "fact": "A year there is only 88 days"
+  },
+  {
+   "q": "How many sides does a hexagon have?",
+   "options": [
+    "5",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "fact": "Like a honeycomb cell"
+  }
+ ]
+}

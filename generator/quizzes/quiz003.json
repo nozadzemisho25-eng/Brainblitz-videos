@@ -1,0 +1,37 @@
+{
+ "hook": "Only geniuses get #3",
+ "cta": "Comment your score!",
+ "seed": 2,
+ "questions": [
+  {
+   "q": "What's the fastest land animal?",
+   "options": [
+    "Lion",
+    "Cheetah",
+    "Horse"
+   ],
+   "answer": 1,
+   "fact": "Up to about 110 km/h"
+  },
+  {
+   "q": "How many bones does an adult have?",
+   "options": [
+    "186",
+    "206",
+    "256"
+   ],
+   "answer": 1,
+   "fact": "Babies are born with around 300"
+  },
+  {
+   "q": "What's the hardest natural material?",
+   "options": [
+    "Gold",
+    "Iron",
+    "Diamond"
+   ],
+   "answer": 2,
+   "fact": "Only a diamond can scratch a diamond"
+  }
+ ]
+}

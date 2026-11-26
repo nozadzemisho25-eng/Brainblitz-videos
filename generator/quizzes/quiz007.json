@@ -1,0 +1,37 @@
+{
+ "hook": "Only 1% know #2",
+ "cta": "Comment your score!",
+ "seed": 6,
+ "questions": [
+  {
+   "q": "What's the tallest mountain on Earth?",
+   "options": [
+    "K2",
+    "Everest",
+    "Kilimanjaro"
+   ],
+   "answer": 1,
+   "fact": "8,849 meters high"
+  },
+  {
+   "q": "Which animal has fingerprints like ours?",
+   "options": [
+    "Koala",
+    "Dog",
+    "Cat"
+   ],
+   "answer": 0,
+   "fact": "Even experts mix them up"
+  },
+  {
+   "q": "How many teeth does an adult usually have?",
+   "options": [
+    "28",
+    "32",
+    "36"
+   ],
+   "answer": 1,
+   "fact": "Including 4 wisdom teeth"
+  }
+ ]
+}

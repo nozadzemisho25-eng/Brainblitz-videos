@@ -1,0 +1,37 @@
+{
+ "hook": "Only 1% get all 3 right",
+ "cta": "Comment your score!",
+ "seed": 0,
+ "questions": [
+  {
+   "q": "How many hearts does an octopus have?",
+   "options": [
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 2,
+   "fact": "One for the body, two for the gills"
+  },
+  {
+   "q": "Which letter is in NO U.S. state name?",
+   "options": [
+    "Q",
+    "X",
+    "Z"
+   ],
+   "answer": 0,
+   "fact": "X is in Texas, Z is in Arizona"
+  },
+  {
+   "q": "Which planet has the most moons?",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Mars"
+   ],
+   "answer": 1,
+   "fact": "Saturn has over 270 known moons"
+  }
+ ]
+}

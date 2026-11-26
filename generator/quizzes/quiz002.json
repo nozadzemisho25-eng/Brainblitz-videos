@@ -1,0 +1,37 @@
+{
+ "hook": "Can you get all 3 right?",
+ "cta": "Comment your score!",
+ "seed": 1,
+ "questions": [
+  {
+   "q": "What's the largest ocean on Earth?",
+   "options": [
+    "Atlantic",
+    "Indian",
+    "Pacific"
+   ],
+   "answer": 2,
+   "fact": "It's bigger than all land combined"
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "options": [
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 1,
+   "fact": "Insects have 6, spiders have 8"
+  },
+  {
+   "q": "Which gas do plants take in?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Helium"
+   ],
+   "answer": 1,
+   "fact": "And they give us oxygen back"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "hook": "This one tricks everyone",
+ "cta": "Comment your score!",
+ "seed": 4,
+ "questions": [
+  {
+   "q": "What color is a polar bear's skin?",
+   "options": [
+    "White",
+    "Black",
+    "Pink"
+   ],
+   "answer": 1,
+   "fact": "Its fur is actually see-through"
+  },
+  {
+   "q": "How many minutes are in a day?",
+   "options": [
+    "1240",
+    "1440",
+    "1640"
+   ],
+   "answer": 1,
+   "fact": "24 x 60 = 1440"
+  },
+  {
+   "q": "Which animal can sleep standing up?",
+   "options": [
+    "Horse",
+    "Cat",
+    "Dog"
+   ],
+   "answer": 0,
+   "fact": "They lock their legs in place"
+  }
+ ]
+}
