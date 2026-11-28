@@ -11,7 +11,8 @@
     "Melbourne"
    ],
    "answer": 1,
-   "fact": "Not Sydney!"
+   "roast": "Canberra! Not Sydney. Australia loves a plot twist.",
+   "emoji": "🦘"
   },
   {
    "q": "Which planet is closest to the Sun?",
@@ -21,7 +22,8 @@
     "Mercury"
    ],
    "answer": 2,
-   "fact": "A year there is only 88 days"
+   "roast": "Mercury! A year there is eighty eight days. Birthday every three months!",
+   "emoji": "🎂"
   },
   {
    "q": "How many sides does a hexagon have?",
@@ -31,7 +33,9 @@
     "8"
    ],
    "answer": 1,
-   "fact": "Like a honeycomb cell"
+   "roast": "Six! Bees figured this out before you did.",
+   "emoji": "🐝"
   }
- ]
+ ],
+ "hook_voice": "Stop scrolling! Can you beat the timer?"
 }

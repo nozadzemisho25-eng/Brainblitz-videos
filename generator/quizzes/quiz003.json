@@ -11,7 +11,8 @@
     "Horse"
    ],
    "answer": 1,
-   "fact": "Up to about 110 km/h"
+   "roast": "Cheetah! A horse wouldn't even see it leave.",
+   "emoji": "🐆"
   },
   {
    "q": "How many bones does an adult have?",
@@ -21,7 +22,8 @@
     "256"
    ],
    "answer": 1,
-   "fact": "Babies are born with around 300"
+   "roast": "Two oh six! And you're using zero of them to hit subscribe.",
+   "emoji": "💀"
   },
   {
    "q": "What's the hardest natural material?",
@@ -31,7 +33,9 @@
     "Diamond"
    ],
    "answer": 2,
-   "fact": "Only a diamond can scratch a diamond"
+   "roast": "Diamond! Gold is soft. Just like your guess.",
+   "emoji": "💎"
   }
- ]
+ ],
+ "hook_voice": "Stop scrolling! Only geniuses get number three."
 }

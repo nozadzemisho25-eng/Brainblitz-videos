@@ -1,26 +1,50 @@
-"""Brain Blitz quiz Short generator. Usage: python3 quiz.py quiz.json out.mp4"""
+"""Brain Blitz quiz Short generator v2 (funny edition).
+Usage: python3 quiz.py quiz.json out.mp4
+JSON: {"hook": str, "hook_voice": str?, "seed": int, "end_voice": str?,
+       "questions": [{"q", "options"[3], "answer" 0-2, "roast": str (voiced + shown), "emoji": str}]}
+"""
 import json, sys, subprocess, wave, os
-TTS_DIR = os.environ.get("TTS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts"))
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 1080, 1920, 30
+TTS_DIR = os.environ.get("TTS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts"))
+W, H, FPS, SR = 1080, 1920, 30, 44100
 F = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+EMOJI_F = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 P1, P2 = (88, 28, 220), (190, 40, 210)
 YEL, WHITE, DARK = (255, 214, 10), (255, 255, 255), (30, 10, 70)
-GREEN, RED = (40, 200, 110), (230, 60, 90)
-font = lambda s: ImageFont.truetype(F, s)
+GREEN, RED, YTRED = (40, 200, 110), (230, 60, 90), (235, 30, 35)
+CD = 2.4  # countdown seconds (3-2-1)
+_fc = {}
+def font(s):
+    if s not in _fc: _fc[s] = ImageFont.truetype(F, s)
+    return _fc[s]
 
-# timing
-HOOK, QSHOW, CD, REVEAL, END = 2.0, 1.5, 3.0, 1.6, 2.6
+# ---------- drawing helpers ----------
+_ec = {}
+def emoji_img(ch, size):
+    key = (ch, size)
+    if key not in _ec:
+        f = ImageFont.truetype(EMOJI_F, 109)
+        im = Image.new("RGBA", (160, 160)); d = ImageDraw.Draw(im)
+        d.text((80, 80), ch, font=f, embedded_color=True, anchor="mm")
+        bb = im.getbbox() or (0, 0, 160, 160)
+        im = im.crop(bb); r = size / max(im.size)
+        _ec[key] = im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+    return _ec[key]
 
-def make_bg():
+def paste_emoji(im, ch, cx, cy, size, angle=0):
+    e = emoji_img(ch, max(8, int(size)))
+    if angle: e = e.rotate(angle, expand=True, resample=Image.BICUBIC)
+    im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
+
+def make_bg(seed):
     y = np.linspace(0, 1, H)[:, None]; x = np.linspace(0, 1, W)[None, :]
     t = (x * 0.4 + y * 0.6)[..., None]
     arr = (np.array(P1) + (np.array(P2) - np.array(P1)) * t).astype(np.uint8)
     img = Image.fromarray(arr).convert("RGBA")
     ov = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(ov)
-    rng = np.random.default_rng(3)
+    rng = np.random.default_rng(seed)
     for _ in range(40):
         cx, cy = rng.integers(0, W), rng.integers(0, H)
         d.text((cx, cy), "?", font=font(int(rng.integers(50, 130))), fill=(255, 255, 255, 35), anchor="mm")
@@ -31,8 +55,8 @@ def bolt(d, cx, cy, s, fill=YEL):
     d.polygon([(cx + a * s, cy + b * s) for a, b in pts], fill=fill, outline=DARK, width=6)
 
 def wrap(d, text, f, maxw):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
+    lines, cur = [], ""
+    for w in text.split():
         t = (cur + " " + w).strip()
         if d.textlength(t, font=f) <= maxw: cur = t
         else: lines.append(cur); cur = w
@@ -42,198 +66,256 @@ def header(d):
     bolt(d, 300, 150, 55)
     d.text((W // 2 + 30, 150), "BRAIN BLITZ", font=font(78), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=DARK)
 
-def ease(t): return 1 - (1 - min(max(t, 0), 1)) ** 3
+def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
+def back(t):  # overshoot pop
+    t = min(max(t, 0), 1); c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
 
-def hook_frame(bg, q, t):
+def shake(im, t, amp=28, dur=0.35):
+    if t > dur: return im
+    k = amp * (1 - t / dur)
+    dx, dy = int(k * np.sin(t * 90)), int(k * np.cos(t * 70))
+    out = Image.new("RGBA", (W, H), P1 + (255,)); out.alpha_composite(im, (dx, dy)); return out
+
+def sub_button(im, cx, cy, s=1.0, pressed=False):
+    d = ImageDraw.Draw(im)
+    w, h = int(620 * s), int(140 * s)
+    fill = (90, 90, 90) if pressed else YTRED
+    d.rounded_rectangle([cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2], h // 2, fill=fill, outline=DARK, width=max(2, int(7 * s)))
+    d.text((cx + int(45 * s), cy), "SUBSCRIBED" if pressed else "SUBSCRIBE", font=font(max(10, int(64 * s))), fill=WHITE, anchor="mm")
+    paste_emoji(im, "✅" if pressed else "🔔", cx - w // 2 + int(70 * s), cy, 70 * s)
+
+# ---------- scenes ----------
+def hook_frame(bg, cfg, t):
     im = bg.copy(); d = ImageDraw.Draw(im); header(d)
-    s = 0.6 + 0.4 * ease(t / 0.35)
-    f = font(int(120 * s))
-    lines = wrap(d, q["hook"], f, 950)
-    y0 = H // 2 - (len(lines) - 1) * 75
-    for i, ln in enumerate(lines):
-        d.text((W // 2, y0 + i * 150), ln, font=f, fill=YEL if i == len(lines) - 1 else WHITE, anchor="mm", stroke_width=8, stroke_fill=DARK)
-    d.text((W // 2, H - 380), "Answer before the timer!", font=font(54), fill=WHITE, anchor="mm")
-    return im
+    # STOP SCROLLING banner slams in
+    s = back(t / 0.35)
+    bw, bh = int(900 * s), int(170 * s)
+    if bw > 10:
+        d.rounded_rectangle([W // 2 - bw // 2, 520 - bh // 2, W // 2 + bw // 2, 520 + bh // 2], 30, fill=RED, outline=DARK, width=8)
+        d.text((W // 2, 520), "STOP SCROLLING", font=font(max(10, int(92 * s))), fill=WHITE, anchor="mm")
+    paste_emoji(im, "✋", W // 2, 330, 150 * s, angle=10 * np.sin(t * 12))
+    if t > 0.45:
+        s2 = back((t - 0.45) / 0.35)
+        f = font(max(10, int(112 * s2)))
+        lines = wrap(d, cfg["hook"], f, 960)
+        y0 = 980 - (len(lines) - 1) * 70
+        for i, ln in enumerate(lines):
+            d.text((W // 2, y0 + i * 140), ln, font=f, fill=YEL if i == len(lines) - 1 else WHITE, anchor="mm", stroke_width=9, stroke_fill=DARK)
+        paste_emoji(im, "🧠", W // 2, 1400, 210 * s2, angle=8 * np.sin(t * 6))
+    return shake(im, t, 30, 0.3)
 
-def q_frame(bg, i, n, item, phase, t, cd_left=None):
+def q_frame(bg, i, n, it, phase, t, cd_left=0.0, sub_nudge=False):
     im = bg.copy(); d = ImageDraw.Draw(im); header(d)
     d.rounded_rectangle([W // 2 - 110, 250, W // 2 + 110, 330], 40, fill=DARK)
     d.text((W // 2, 290), f"{i + 1}/{n}", font=font(48), fill=YEL, anchor="mm")
-    # question card
-    slide = ease(t / 0.3) if phase == "show" else 1
-    off = int((1 - slide) * 300)
-    d.rounded_rectangle([70, 400 + off, W - 70, 850 + off], 50, fill=WHITE, outline=DARK, width=8)
-    f = font(66); lines = wrap(d, item["q"], f, 840)
-    cy = 625 + off - (len(lines) - 1) * 42
+    off = int((1 - ease(t / 0.25)) * 1200) if phase == "show" else 0
+    d.rounded_rectangle([70 + off, 400, W - 70 + off, 830], 50, fill=WHITE, outline=DARK, width=8)
+    f = font(66); lines = wrap(d, it["q"], f, 840)
+    cy = 615 - (len(lines) - 1) * 42
     for k, ln in enumerate(lines):
-        d.text((W // 2, cy + k * 84), ln, font=f, fill=DARK, anchor="mm")
-    # options
-    for k, opt in enumerate(item["options"]):
-        y = 960 + k * 190
-        a = ease((t - 0.15 * k) / 0.3) if phase == "show" else 1
-        if a <= 0: continue
-        x_off = int((1 - a) * 900)
+        d.text((W // 2 + off, cy + k * 84), ln, font=f, fill=DARK, anchor="mm")
+    for k, opt in enumerate(it["options"]):
+        y = 930 + k * 185
+        a = back((t - 0.3 - 0.18 * k) / 0.3) if phase == "show" else 1
+        if a <= 0.02: continue
         fill, txt = YEL, DARK
         if phase == "reveal":
-            if k == item["answer"]: fill, txt = GREEN, WHITE
-            else: fill, txt = (150, 120, 200), (90, 70, 140)
-        d.rounded_rectangle([110 + x_off, y, W - 110 + x_off, y + 150], 75, fill=fill, outline=DARK, width=7)
-        d.text((190 + x_off, y + 75), "ABC"[k], font=font(64), fill=txt, anchor="mm")
-        d.text((W // 2 + 40 + x_off, y + 75), opt, font=font(62), fill=txt, anchor="mm")
-        if phase == "reveal" and k == item["answer"]:
-            d.text((W - 190, y + 75), "✓", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 80), fill=WHITE, anchor="mm")
-    # timer
+            fill, txt = (GREEN, WHITE) if k == it["answer"] else ((150, 120, 200), (90, 70, 140))
+        cx = W // 2; hw = int((W // 2 - 110) * a); hh = int(75 * a)
+        d.rounded_rectangle([cx - hw, y + 75 - hh, cx + hw, y + 75 + hh], max(1, hh), fill=fill, outline=DARK, width=7)
+        if a > 0.6:
+            d.text((cx - hw + 80, y + 75), "ABC"[k], font=font(64), fill=txt, anchor="mm")
+            d.text((cx + 40, y + 75), opt, font=font(62), fill=txt, anchor="mm")
+        if phase == "reveal":
+            paste_emoji(im, "✅" if k == it["answer"] else "❌", W - 190, y + 75, 80 * back(t / 0.25))
     if phase == "cd":
-        num = int(np.ceil(cd_left)); frac = cd_left - (num - 1)
-        r = 120; cx, cy2 = W // 2, 1640
-        d.ellipse([cx - r, cy2 - r, cx + r, cy2 + r], fill=DARK)
-        d.arc([cx - r + 10, cy2 - r + 10, cx + r - 10, cy2 + r - 10], -90, -90 + 360 * (cd_left / CD), fill=YEL if num > 1 else RED, width=18)
-        d.text((cx, cy2), str(num), font=font(int(110 + 30 * (frac - 0.8) * (frac > 0.8))), fill=WHITE, anchor="mm")
-    if phase == "reveal" and item.get("fact"):
-        f2 = font(44); ls = wrap(d, item["fact"], f2, 900)
+        num = max(1, int(np.ceil(cd_left / (CD / 3))))
+        frac = (cd_left / (CD / 3)) - (num - 1)
+        r = 125; cx, cy2 = W // 2, 1640
+        pulse = 1 + 0.18 * max(0, frac - 0.75) * 4
+        d.ellipse([cx - r * pulse, cy2 - r * pulse, cx + r * pulse, cy2 + r * pulse], fill=RED if num == 1 else DARK, outline=YEL, width=10)
+        d.text((cx, cy2), str(num), font=font(int(120 * pulse)), fill=WHITE, anchor="mm")
+        paste_emoji(im, "😬", cx + 230, cy2 - 20, 110, angle=15 * np.sin(t * 25))
+        paste_emoji(im, "🥁", cx - 230, cy2 - 20, 110, angle=-15 * np.sin(t * 30))
+    if phase == "reveal":
+        # big reaction emoji + roast caption
+        s = back(t / 0.3)
+        paste_emoji(im, it.get("emoji", "🤯"), W - 170, 470, 190 * s, angle=-12 + 8 * np.sin(t * 8))
+        f2 = font(50); ls = wrap(d, it.get("roast", ""), f2, 920)
         for k, ln in enumerate(ls):
-            d.text((W // 2, 1600 + k * 60), ln, font=f2, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=DARK)
+            d.text((W // 2, 1560 + k * 66), ln, font=f2, fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=DARK)
+        im = shake(im, t, 24, 0.3)
+        if t < 0.12:  # flash
+            fl = Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - t / 0.12)))); im.alpha_composite(fl)
+    if sub_nudge:
+        bounce = abs(np.sin(t * 6)) * 18
+        sub_button(im, W // 2, int(1810 - bounce), 0.8)
     return im
 
-def end_frame(bg, t, text):
+def end_frame(bg, t):
     im = bg.copy(); d = ImageDraw.Draw(im); header(d)
-    s = 0.7 + 0.3 * ease(t / 0.3)
+    s = back(t / 0.35)
     for k, ln in enumerate(["How many did", "you get right?"]):
-        d.text((W // 2, 820 + k * 150), ln, font=font(int(115 * s)), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=DARK)
-    d.rounded_rectangle([140, 1150, W - 140, 1300], 75, fill=YEL, outline=DARK, width=7)
-    d.text((W // 2, 1225), text, font=font(62), fill=DARK, anchor="mm")
+        d.text((W // 2, 620 + k * 145), ln, font=font(max(10, int(112 * s))), fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=DARK)
+    paste_emoji(im, "👇", W // 2, 950, 150 * s, angle=0)
+    # subscribe button gets "tapped" at 1.6s
+    pressed = t > 1.6
+    bs = back((t - 0.4) / 0.35) * (0.92 if 1.5 < t < 1.7 else 1)
+    if t > 0.4: sub_button(im, W // 2, 1280, 1.3 * bs, pressed)
+    if 0.9 < t < 2.2:  # pointer finger moving to the button
+        p = ease((t - 0.9) / 0.6)
+        paste_emoji(im, "👆", W // 2 + 260 - 140 * p, 1600 - 230 * p, 150)
+    if pressed:
+        for k in range(14):
+            a = k / 14 * 2 * np.pi; r = 320 * ease((t - 1.6) / 0.5)
+            paste_emoji(im, ["🎉", "⭐", "🧠"][k % 3], W // 2 + r * np.cos(a), 1280 + r * np.sin(a) * 0.7, 70)
+        d = ImageDraw.Draw(im)
+        d.text((W // 2, 1620), "New quiz every day!", font=font(60), fill=YEL, anchor="mm", stroke_width=6, stroke_fill=DARK)
     return im
 
-def tone(freq, dur, sr, vol=0.5, decay=8):
-    t = np.arange(int(sr * dur)) / sr
+# ---------- audio ----------
+def tone(freq, dur, vol=0.5, decay=8):
+    t = np.arange(int(SR * dur)) / SR
     return vol * np.sin(2 * np.pi * freq * t) * np.exp(-decay * t)
 
-def music(total, sr, seed=0):
-    """Soft lo-fi loop: maj7 pads, plucked arpeggio, warm bass, light drums."""
+def sweep(f0, f1, dur, vol=0.4):
+    t = np.arange(int(SR * dur)) / SR; f = f0 + (f1 - f0) * t / dur
+    return vol * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-3 * t)
+
+def noise(dur, vol, decay, rng):
+    t = np.arange(int(SR * dur)) / SR
+    return vol * rng.standard_normal(len(t)) * np.exp(-decay * t)
+
+def whoosh(rng, dur=0.35):
+    n = rng.standard_normal(int(SR * dur)); n = np.convolve(n, np.ones(30) / 30, "same")
+    env = np.sin(np.linspace(0, np.pi, len(n))) ** 2; return 0.5 * n * env
+
+def drumroll(dur, rng):
+    out = np.zeros(int(SR * dur)); t = 0.0
+    while t < dur:
+        hit = noise(0.04, 0.12 + 0.18 * t / dur, 60, rng); i = int(t * SR)
+        out[i:i + len(hit)] += hit[: len(out) - i]; t += 0.055
+    return np.convolve(out, np.ones(4) / 4, "same")
+
+def boing():
+    t = np.arange(int(SR * 0.45)) / SR; f = 300 + 180 * np.sin(2 * np.pi * 9 * t) * np.exp(-5 * t)
+    return 0.35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-5 * t)
+
+def chime():
+    a = tone(1046, 0.7, 0.35, 5); b = np.pad(tone(1568, 0.55, 0.3, 5), (int(0.12 * SR), 0)); b = np.pad(b, (0, max(0, len(a) - len(b))))[: len(a)]
+    return a + b
+
+def music(total, seed=0):
     rng = np.random.default_rng(seed)
-    key = [0, 2, -3, 5, -1, 3][seed % 6]
-    bpm = [84, 88, 92, 80, 86, 90][seed % 6]
-    beat = 60 / bpm
+    key = [0, 2, -3, 5, -1, 3][seed % 6]; bpm = [100, 104, 96, 108, 102, 98][seed % 6]; beat = 60 / bpm
     progs = [[[5, 9, 12, 16], [4, 7, 11, 14], [2, 5, 9, 12], [0, 4, 7, 11]],
              [[0, 4, 7, 11], [9, 12, 16, 19], [5, 9, 12, 16], [7, 11, 14, 17]],
              [[9, 12, 16, 19], [5, 9, 12, 16], [0, 4, 7, 11], [7, 11, 14, 17]]]
-    prog = progs[seed % 3]
-    hz = lambda semi: 261.63 * 2 ** ((semi + key) / 12)
-    n = int(sr * (total + 0.5)); out = np.zeros(n)
+    prog = progs[seed % 3]; hz = lambda s: 261.63 * 2 ** ((s + key) / 12)
+    n = int(SR * (total + 0.5)); out = np.zeros(n)
     def put(sig, at):
-        i = int(at * sr)
-        if i >= n: return
-        out[i:i + len(sig)] += sig[: n - i]
-    def pad(freqs, dur):
-        t = np.arange(int(sr * dur)) / sr
-        env = np.minimum(1, t / 0.4) * np.minimum(1, (dur - t) / 0.4)
-        s = sum(np.sin(2 * np.pi * f * d * t) for f in freqs for d in (0.997, 1.003))
-        return 0.035 * s * env
-    def pluck(f, dur=0.6):
-        t = np.arange(int(sr * dur)) / sr
-        s = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t) + 0.1 * np.sin(6 * np.pi * f * t)
-        return 0.09 * s * np.exp(-6 * t) * np.minimum(1, t / 0.005)
+        i = int(at * SR)
+        if i < n: out[i:i + len(sig)] += sig[: n - i]
+    def pad(fr, dur):
+        t = np.arange(int(SR * dur)) / SR; env = np.minimum(1, t / 0.3) * np.minimum(1, (dur - t) / 0.3)
+        return 0.03 * sum(np.sin(2 * np.pi * f * dd * t) for f in fr for dd in (0.997, 1.003)) * env
+    def pluck(f, dur=0.5):
+        t = np.arange(int(SR * dur)) / SR
+        s = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)
+        return 0.085 * s * np.exp(-7 * t) * np.minimum(1, t / 0.005)
     def bass(f, dur):
-        t = np.arange(int(sr * dur)) / sr
-        return 0.16 * np.sin(2 * np.pi * f * t) * np.exp(-1.5 * t) * np.minimum(1, t / 0.01)
+        t = np.arange(int(SR * dur)) / SR; return 0.17 * np.sin(2 * np.pi * f * t) * np.exp(-2 * t) * np.minimum(1, t / 0.01)
     def kick():
-        t = np.arange(int(sr * 0.3)) / sr
-        return 0.35 * np.sin(2 * np.pi * (50 + 90 * np.exp(-25 * t)) * t) * np.exp(-12 * t)
-    def hat():
-        t = np.arange(int(sr * 0.05)) / sr
-        x = rng.standard_normal(len(t)); x = np.diff(x, prepend=0)
-        return 0.025 * x * np.exp(-70 * t)
-    bar = 4 * beat; t = 0.0; ci = 0
-    patt = [0, 1, 2, 3, 2, 1, 3, 2]
+        t = np.arange(int(SR * 0.3)) / SR; return 0.4 * np.sin(2 * np.pi * (50 + 100 * np.exp(-25 * t)) * t) * np.exp(-12 * t)
+    def snap(): return noise(0.12, 0.12, 30, rng)
+    def hat(): x = rng.standard_normal(int(SR * 0.05)); return 0.03 * np.diff(x, prepend=0) * np.exp(-70 * np.arange(len(x)) / SR)
+    bar = 4 * beat; t = 0.0; ci = 0; patt = [0, 2, 1, 3, 2, 1, 3, 2]
     while t < total + 0.5:
         ch = prog[ci % 4]
-        put(pad([hz(s) for s in ch], bar + 0.4), t)
-        put(bass(hz(ch[0] - 24), bar * 0.95), t)
-        put(bass(hz(ch[0] - 24), beat * 1.4), t + 2.5 * beat)
-        for k in range(8):
-            put(pluck(hz(ch[patt[k]] + 12)), t + k * beat / 2)
+        put(pad([hz(s) for s in ch], bar + 0.3), t)
+        put(bass(hz(ch[0] - 24), beat * 1.5), t); put(bass(hz(ch[0] - 24), beat), t + 2.5 * beat)
+        for k in range(8): put(pluck(hz(ch[patt[k]] + 12)), t + k * beat / 2)
         for b in range(4):
-            if b in (0, 2): put(kick(), t + b * beat)
+            put(kick(), t + b * beat) if b in (0, 2) else put(snap(), t + b * beat)
             put(hat(), t + b * beat + beat / 2)
         t += bar; ci += 1
-    # gentle lowpass + fades
-    k = np.ones(6) / 6; out = np.convolve(out, k, mode="same")
-    fade = int(sr * 0.8); out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
+    out = np.convolve(out, np.ones(5) / 5, "same")
+    fd = int(SR * 0.6); out[:fd] *= np.linspace(0, 1, fd); out[-fd:] *= np.linspace(1, 0, fd)
     return out
 
 _K = None
-def say(text, sr, speed=1.1, voice="am_adam"):
+def say(text, speed=1.15, voice="am_adam"):
     global _K
     if _K is None:
         from kokoro_onnx import Kokoro
         _K = Kokoro(os.path.join(TTS_DIR, "kokoro-v1.0.onnx"), os.path.join(TTS_DIR, "voices-v1.0.bin"))
     s, vsr = _K.create(text, voice=voice, speed=speed, lang="en-us")
-    s = np.asarray(s, dtype=float)
-    nz = np.where(np.abs(s) > 0.01)[0]
+    s = np.asarray(s, dtype=float); nz = np.where(np.abs(s) > 0.01)[0]
     if len(nz): s = s[max(0, nz[0] - 200): nz[-1] + 1200]
-    x = np.linspace(0, len(s) - 1, int(len(s) * sr / vsr))
-    s = np.interp(x, np.arange(len(s)), s)
-    return 0.85 * s / max(1e-6, np.abs(s).max())
+    x = np.linspace(0, len(s) - 1, int(len(s) * SR / vsr))
+    s = np.interp(x, np.arange(len(s)), s); return 0.9 * s / max(1e-6, np.abs(s).max())
 
-REACTS = ["It's {a}!", "The answer is... {a}!", "Yep, it's {a}!", "Boom! {a}!", "It's {a}! Did you get it?"]
-
+# ---------- main ----------
 def main(cfg_path, out):
-    cfg = json.load(open(cfg_path))
-    qs = cfg["questions"]; n = len(qs)
-    bg = make_bg(); sr = 44100; seed = cfg.get("seed", 0)
-    v_hook = say(cfg["hook"] + "!", sr, 1.15)
-    v_q = [say(it["q"], sr, 1.12) for it in qs]
-    v_r = [say(REACTS[(seed + i) % len(REACTS)].format(a=it["options"][it["answer"]]), sr, 1.1) for i, it in enumerate(qs)]
-    v_end = say("How many did you get right? Comment your score!", sr, 1.15)
-    L = lambda s: len(s) / sr
-    hook_d = max(HOOK, L(v_hook) + 0.35)
-    show_d = [max(QSHOW, L(v) + 0.25) for v in v_q]
-    rev_d = [max(REVEAL, L(v) + 0.4) for v in v_r]
-    end_d = max(END, L(v_end) + 0.5)
+    cfg = json.load(open(cfg_path)); qs = cfg["questions"]; n = len(qs)
+    seed = cfg.get("seed", 0); rng = np.random.default_rng(seed); bg = make_bg(seed)
+    v_hook = say(cfg.get("hook_voice", "Stop scrolling! " + cfg["hook"] + "!"), 1.2)
+    v_q = [say(it["q"], 1.18) for it in qs]
+    v_cd = say("Three... two... one!", 1.0)
+    v_r = [say(it["roast"], 1.15) for it in qs]
+    v_end = say(cfg.get("end_voice", "How many did you get? Comment your score, and subscribe, or your brain cells will unsubscribe from you!"), 1.18)
+    L = lambda s: len(s) / SR
+    hook_d = max(2.4, L(v_hook) + 0.6)
+    show_d = [max(1.4, L(v) + 0.2) for v in v_q]
+    rev_d = [max(1.8, L(v) + 0.45) for v in v_r]
+    end_d = max(3.2, L(v_end) + 0.6)
     total = hook_d + sum(show_d) + n * CD + sum(rev_d) + end_d
-    N = int(sr * (total + 0.5))
-    sfx = np.zeros(N); vox = np.zeros(N)
-    def add(buf, sig, at):
-        i = int(at * sr); buf[i:i + len(sig)] += sig[: N - i]
+    N = int(SR * (total + 0.5)); sfx = np.zeros(N); vox = np.zeros(N)
+    def add(buf, sig, at, g=1.0):
+        i = int(at * SR)
+        if i < N: buf[i:i + len(sig)] += g * sig[: N - i]
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                              out + "_v.mp4"], stdin=subprocess.PIPE)
-    def emit(img): proc.stdin.write(img.convert("RGB").tobytes())
-    frames_done = [0]
+    done = [0]
     def run(dur, fn):
-        start = frames_done[0]; target = int(round((start / FPS + dur) * FPS))
-        for f in range(start, target): emit(fn((f - start) / FPS))
-        frames_done[0] = target
-    add(sfx, tone(880, 0.25, sr, 0.4) + tone(1320, 0.25, sr, 0.3), 0)
-    add(vox, v_hook, 0.1)
+        s = done[0]; tgt = int(round((s / FPS + dur) * FPS))
+        for f in range(s, tgt): proc.stdin.write(fn((f - s) / FPS).convert("RGB").tobytes())
+        done[0] = tgt
+    # hook
+    add(sfx, sweep(900, 120, 0.35, 0.45), 0); add(sfx, tone(55, 0.5, 0.7, 6), 0.02); add(sfx, boing(), 0.5)
+    add(vox, v_hook, 0.15)
     run(hook_d, lambda t: hook_frame(bg, cfg, t))
     t0 = hook_d
     for i, it in enumerate(qs):
-        add(sfx, tone(600, 0.15, sr, 0.3, 20), t0)
+        add(sfx, whoosh(rng), t0)
+        for k in range(3): add(sfx, tone(700 + 150 * k, 0.12, 0.25, 25), t0 + 0.32 + 0.18 * k)
         add(vox, v_q[i], t0 + 0.1)
         run(show_d[i], lambda t: q_frame(bg, i, n, it, "show", t))
         cs = t0 + show_d[i]
-        for s in range(3): add(sfx, tone(1000, 0.08, sr, 0.35, 40), cs + s)
+        add(sfx, drumroll(CD, rng), cs); add(vox, v_cd, cs + 0.05, 0.85)
         run(CD, lambda t: q_frame(bg, i, n, it, "cd", t, CD - t))
         rt = cs + CD
-        add(sfx, tone(1046, 0.6, sr, 0.35, 5) + np.pad(tone(1568, 0.45, sr, 0.3, 5), (int(0.15 * sr), 0))[: int(0.6 * sr)], rt)
-        add(vox, v_r[i], rt + 0.2)
-        run(rev_d[i], lambda t: q_frame(bg, i, n, it, "reveal", t))
+        add(sfx, noise(0.25, 0.35, 12, rng), rt); add(sfx, chime(), rt); add(sfx, boing(), rt + 0.15)
+        add(vox, v_r[i], rt + 0.3)
+        nudge = (i == 1)
+        run(rev_d[i], lambda t: q_frame(bg, i, n, it, "reveal", t, sub_nudge=nudge))
+        if nudge: add(sfx, tone(1318, 0.25, 0.2, 10), rt + 0.4)
         t0 = rt + rev_d[i]
-    add(sfx, tone(784, 0.3, sr, 0.35) + tone(1175, 0.3, sr, 0.25), t0)
-    add(vox, v_end, t0 + 0.2)
-    run(end_d, lambda t: end_frame(bg, t, cfg.get("cta", "Comment your score!")))
+    add(sfx, sweep(300, 900, 0.3, 0.3), t0); add(sfx, tone(1500, 0.06, 0.4, 60), t0 + 1.6)  # tap click
+    add(sfx, chime(), t0 + 1.65); add(vox, v_end, t0 + 0.2)
+    run(end_d, lambda t: end_frame(bg, t))
     proc.stdin.close(); proc.wait()
-    # duck music under the voice
     env = np.convolve(np.abs(vox), np.ones(4410) / 4410, mode="same")
-    duck = 1 - 0.55 * np.clip(env / 0.05, 0, 1)
-    mus = music(total, sr, seed)[:N]; mus = np.pad(mus, (0, N - len(mus)))
-    audio = 0.45 * sfx + 0.9 * vox + mus * duck
-    audio = audio / max(1.0, np.abs(audio).max() / 0.9)
+    duck = 1 - 0.6 * np.clip(env / 0.05, 0, 1)
+    mus = music(total, seed)[:N]; mus = np.pad(mus, (0, N - len(mus)))
+    audio = 0.5 * sfx + 1.0 * vox + 0.9 * mus * duck
+    audio = audio / max(1.0, np.abs(audio).max() / 0.92)
     with wave.open(out + "_a.wav", "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((audio * 32767).astype(np.int16).tobytes())
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((audio * 32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out + "_v.mp4", "-i", out + "_a.wav", "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", out], check=True)
+    os.remove(out + "_v.mp4"); os.remove(out + "_a.wav")
     print("done", out, round(total, 1), "s")
 
 if __name__ == "__main__":

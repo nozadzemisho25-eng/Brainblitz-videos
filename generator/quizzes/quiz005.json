@@ -11,7 +11,8 @@
     "Pink"
    ],
    "answer": 1,
-   "fact": "Its fur is actually see-through"
+   "roast": "Black! Under all that white fur. Plot twist.",
+   "emoji": "😳"
   },
   {
    "q": "How many minutes are in a day?",
@@ -21,7 +22,8 @@
     "1640"
    ],
    "answer": 1,
-   "fact": "24 x 60 = 1440"
+   "roast": "Fourteen forty! And you spend most of them scrolling.",
+   "emoji": "📱"
   },
   {
    "q": "Which animal can sleep standing up?",
@@ -31,7 +33,9 @@
     "Dog"
    ],
    "answer": 0,
-   "fact": "They lock their legs in place"
+   "roast": "Horse! They nap standing up. Honestly? Goals.",
+   "emoji": "🐴"
   }
- ]
+ ],
+ "hook_voice": "Stop scrolling! This one tricks literally everyone."
 }

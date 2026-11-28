@@ -11,7 +11,8 @@
     "India"
    ],
    "answer": 2,
-   "fact": "India passed China in 2023"
+   "roast": "India! Over one point four billion people. Imagine the group chat.",
+   "emoji": "🤯"
   },
   {
    "q": "How many continents are there?",
@@ -21,7 +22,8 @@
     "7"
    ],
    "answer": 2,
-   "fact": "Asia is the biggest one"
+   "roast": "Seven! If you said five, your geography teacher is crying.",
+   "emoji": "😭"
   },
   {
    "q": "What's the smallest planet?",
@@ -31,7 +33,9 @@
     "Pluto"
    ],
    "answer": 0,
-   "fact": "Pluto isn't a planet anymore!"
+   "roast": "Mercury! Pluto got kicked out in 2006. Rest in peace, little guy.",
+   "emoji": "🪐"
   }
- ]
+ ],
+ "hook_voice": "Stop scrolling! Ninety percent of people fail this quiz."
 }

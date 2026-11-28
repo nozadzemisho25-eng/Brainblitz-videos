@@ -11,7 +11,8 @@
     "Kilimanjaro"
    ],
    "answer": 1,
-   "fact": "8,849 meters high"
+   "roast": "Everest! Almost nine kilometers of nope.",
+   "emoji": "🧗"
   },
   {
    "q": "Which animal has fingerprints like ours?",
@@ -21,7 +22,8 @@
     "Cat"
    ],
    "answer": 0,
-   "fact": "Even experts mix them up"
+   "roast": "Koala! Imagine a koala getting framed for a crime.",
+   "emoji": "🐨"
   },
   {
    "q": "How many teeth does an adult usually have?",
@@ -31,7 +33,9 @@
     "36"
    ],
    "answer": 1,
-   "fact": "Including 4 wisdom teeth"
+   "roast": "Thirty two! Including four wisdom teeth with zero wisdom.",
+   "emoji": "🦷"
   }
- ]
+ ],
+ "hook_voice": "Stop scrolling! Only one percent know number two."
 }
