@@ -1,0 +1,40 @@
+{
+ "hook": "Only 1% get all 3 right",
+ "hook_voice": "Stop scrolling! Only one percent of people get all three right.",
+ "seed": 8,
+ "questions": [
+  {
+   "q": "What's the largest animal on Earth?",
+   "options": [
+    "Elephant",
+    "Blue whale",
+    "Giraffe"
+   ],
+   "answer": 1,
+   "roast": "Blue whale! Its heart is the size of a small car.",
+   "emoji": "🐋"
+  },
+  {
+   "q": "How many players does a soccer team have on the field?",
+   "options": [
+    "9",
+    "11",
+    "12"
+   ],
+   "answer": 1,
+   "roast": "Eleven! And somehow everyone still blames the goalkeeper.",
+   "emoji": "⚽"
+  },
+  {
+   "q": "At what °C does water boil at sea level?",
+   "options": [
+    "90",
+    "100",
+    "120"
+   ],
+   "answer": 1,
+   "roast": "One hundred! Unlike your phone battery.",
+   "emoji": "🔋"
+  }
+ ]
+}

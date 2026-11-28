@@ -1,0 +1,40 @@
+{
+ "hook": "90% get this wrong",
+ "hook_voice": "Stop scrolling! Ninety percent of people get this wrong.",
+ "seed": 10,
+ "questions": [
+  {
+   "q": "Which planet is called the Red Planet?",
+   "options": [
+    "Mars",
+    "Venus",
+    "Jupiter"
+   ],
+   "answer": 0,
+   "roast": "Mars! It's basically a giant rusty rock.",
+   "emoji": "🔴"
+  },
+  {
+   "q": "How many days are in a leap year?",
+   "options": [
+    "364",
+    "365",
+    "366"
+   ],
+   "answer": 2,
+   "roast": "Three sixty six! A bonus day, and still no time for homework.",
+   "emoji": "📅"
+  },
+  {
+   "q": "What's the main gas in the air we breathe?",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Carbon dioxide"
+   ],
+   "answer": 1,
+   "roast": "Nitrogen! Seventy eight percent. Oxygen is just the side character.",
+   "emoji": "😮"
+  }
+ ]
+}

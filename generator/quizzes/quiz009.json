@@ -1,0 +1,40 @@
+{
+ "hook": "You'll get #1 wrong",
+ "hook_voice": "Stop scrolling! I bet you get number one wrong.",
+ "seed": 9,
+ "questions": [
+  {
+   "q": "What's the closest star to Earth?",
+   "options": [
+    "Sirius",
+    "The Sun",
+    "Polaris"
+   ],
+   "answer": 1,
+   "roast": "The Sun! It was right there the whole time.",
+   "emoji": "☀️"
+  },
+  {
+   "q": "How many legs does an insect have?",
+   "options": [
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "roast": "Six! Spiders have eight. Insects are just lazy.",
+   "emoji": "🐜"
+  },
+  {
+   "q": "What's the largest country by area?",
+   "options": [
+    "Canada",
+    "China",
+    "Russia"
+   ],
+   "answer": 2,
+   "roast": "Russia! Eleven time zones. Imagine scheduling a meeting.",
+   "emoji": "🌍"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "hook": "Only geniuses get all 3",
+ "hook_voice": "Stop scrolling! Only geniuses get all three.",
+ "seed": 11,
+ "questions": [
+  {
+   "q": "How many strings does a standard guitar have?",
+   "options": [
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "roast": "Six! And most people only learn four chords.",
+   "emoji": "🎸"
+  },
+  {
+   "q": "Which ocean is the smallest?",
+   "options": [
+    "Arctic",
+    "Indian",
+    "Atlantic"
+   ],
+   "answer": 0,
+   "roast": "Arctic! Small, cold, and full of polar bears.",
+   "emoji": "🧊"
+  },
+  {
+   "q": "Which bird can't fly?",
+   "options": [
+    "Eagle",
+    "Penguin",
+    "Parrot"
+   ],
+   "answer": 1,
+   "roast": "Penguin! But it swims like it's late for something.",
+   "emoji": "🐧"
+  }
+ ]
+}
