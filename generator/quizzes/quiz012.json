@@ -1,0 +1,40 @@
+{
+ "hook": "Only 1% get #3 right",
+ "hook_voice": "Stop scrolling! Only one percent of people get number three right.",
+ "seed": 12,
+ "questions": [
+  {
+   "q": "How many colors are in a rainbow?",
+   "options": [
+    "5",
+    "7",
+    "9"
+   ],
+   "answer": 1,
+   "roast": "Seven! And you still can't name them in order.",
+   "emoji": "🌈"
+  },
+  {
+   "q": "Which animal is known as the King of the Jungle?",
+   "options": [
+    "Tiger",
+    "Lion",
+    "Gorilla"
+   ],
+   "answer": 1,
+   "roast": "Lion! Fun fact, lions don't even live in jungles.",
+   "emoji": "🦁"
+  },
+  {
+   "q": "What's the fastest bird in the world?",
+   "options": [
+    "Eagle",
+    "Ostrich",
+    "Peregrine falcon"
+   ],
+   "answer": 2,
+   "roast": "Peregrine falcon! Over three hundred kilometers per hour. Speed camera says hi.",
+   "emoji": "🦅"
+  }
+ ]
+}
