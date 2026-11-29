@@ -1,0 +1,40 @@
+{
+ "hook": "Bet you can't get all 3",
+ "hook_voice": "Stop scrolling! Bet you can't get all three.",
+ "seed": 15,
+ "questions": [
+  {
+   "q": "What's the chemical symbol for gold?",
+   "options": [
+    "Go",
+    "Gd",
+    "Au"
+   ],
+   "answer": 2,
+   "roast": "A U! Short for aurum, the fancy word for bling.",
+   "emoji": "💰"
+  },
+  {
+   "q": "How many planets are in our solar system?",
+   "options": [
+    "9",
+    "8",
+    "10"
+   ],
+   "answer": 1,
+   "roast": "Eight! Sorry Pluto, you're still a legend to us.",
+   "emoji": "🔭"
+  },
+  {
+   "q": "What's a baby kangaroo called?",
+   "options": [
+    "Joey",
+    "Cub",
+    "Kit"
+   ],
+   "answer": 0,
+   "roast": "Joey! Lives in a pocket, totally rent free.",
+   "emoji": "🦘"
+  }
+ ]
+}

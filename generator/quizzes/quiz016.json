@@ -1,0 +1,40 @@
+{
+ "hook": "Only 1 in 10 get #1",
+ "hook_voice": "Stop scrolling! Only one in ten people get number one right.",
+ "seed": 16,
+ "questions": [
+  {
+   "q": "What's the most spoken native language?",
+   "options": [
+    "English",
+    "Spanish",
+    "Mandarin"
+   ],
+   "answer": 2,
+   "roast": "Mandarin! Over nine hundred million native speakers. Ni hao!",
+   "emoji": "💬"
+  },
+  {
+   "q": "How many weeks are in a year?",
+   "options": [
+    "52",
+    "48",
+    "56"
+   ],
+   "answer": 0,
+   "roast": "Fifty-two! And somehow none of them are long weekends.",
+   "emoji": "📆"
+  },
+  {
+   "q": "Which metal is liquid at room temperature?",
+   "options": [
+    "Iron",
+    "Mercury",
+    "Lead"
+   ],
+   "answer": 1,
+   "roast": "Mercury! The metal that refuses to hold itself together.",
+   "emoji": "🧪"
+  }
+ ]
+}

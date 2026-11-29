@@ -1,0 +1,40 @@
+{
+ "hook": "90% fail question 2",
+ "hook_voice": "Stop scrolling! Ninety percent of people fail question two.",
+ "seed": 14,
+ "questions": [
+  {
+   "q": "What's the capital of Japan?",
+   "options": [
+    "Kyoto",
+    "Tokyo",
+    "Osaka"
+   ],
+   "answer": 1,
+   "roast": "Tokyo! Where the trains are more punctual than you.",
+   "emoji": "🗼"
+  },
+  {
+   "q": "What's the only mammal that can truly fly?",
+   "options": [
+    "Flying squirrel",
+    "Sugar glider",
+    "Bat"
+   ],
+   "answer": 2,
+   "roast": "Bat! Flying squirrels just fall with style.",
+   "emoji": "🦇"
+  },
+  {
+   "q": "How many keys are on a standard piano?",
+   "options": [
+    "88",
+    "76",
+    "96"
+   ],
+   "answer": 0,
+   "roast": "Eighty-eight! And you only know Chopsticks.",
+   "emoji": "🎹"
+  }
+ ]
+}

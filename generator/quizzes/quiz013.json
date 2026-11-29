@@ -1,0 +1,40 @@
+{
+ "hook": "Can you get a perfect 3?",
+ "hook_voice": "Stop scrolling! Can you get a perfect three out of three?",
+ "seed": 13,
+ "questions": [
+  {
+   "q": "How many hours are in a week?",
+   "options": [
+    "148",
+    "168",
+    "186"
+   ],
+   "answer": 1,
+   "roast": "One hundred sixty-eight! And Monday still feels like most of them.",
+   "emoji": "📅"
+  },
+  {
+   "q": "Which is the largest planet?",
+   "options": [
+    "Saturn",
+    "Neptune",
+    "Jupiter"
+   ],
+   "answer": 2,
+   "roast": "Jupiter! Over thirteen hundred Earths fit inside. Roomy!",
+   "emoji": "🪐"
+  },
+  {
+   "q": "Which animal is famous for changing color?",
+   "options": [
+    "Chameleon",
+    "Iguana",
+    "Frog"
+   ],
+   "answer": 0,
+   "roast": "Chameleon! Basically a mood ring with legs.",
+   "emoji": "🦎"
+  }
+ ]
+}
