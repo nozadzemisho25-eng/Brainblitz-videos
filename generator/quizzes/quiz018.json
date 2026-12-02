@@ -1,0 +1,39 @@
+{
+ "seed": 18,
+ "hook": "only 1 in 5 get all 3",
+ "questions": [
+  {
+   "q": "Which planet is famous for its rings?",
+   "say": "Only one in five get all three. Which planet is famous for its rings?",
+   "options": [
+    "Mars",
+    "Saturn",
+    "Venus"
+   ],
+   "answer": 1,
+   "reveal": "Saturn. Gave you that one."
+  },
+  {
+   "q": "How many legs does a crab have?",
+   "say": "Okay, how many legs does a crab have?",
+   "options": [
+    "Six",
+    "Eight",
+    "Ten"
+   ],
+   "answer": 2,
+   "reveal": "Ten, counting the two claws."
+  },
+  {
+   "q": "What's Scotland's national animal?",
+   "say": "And this one's weird. What's Scotland's national animal?",
+   "options": [
+    "Lion",
+    "Unicorn",
+    "Stag"
+   ],
+   "answer": 1,
+   "reveal": "The unicorn. Seriously, look it up."
+  }
+ ]
+}

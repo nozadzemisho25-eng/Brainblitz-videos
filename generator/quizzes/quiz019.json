@@ -1,0 +1,39 @@
+{
+ "seed": 19,
+ "hook": "#3 is a trick question",
+ "questions": [
+  {
+   "q": "What color is an emerald?",
+   "say": "Number three is a trick question. First, what color is an emerald?",
+   "options": [
+    "Blue",
+    "Red",
+    "Green"
+   ],
+   "answer": 2,
+   "reveal": "Green. Easy."
+  },
+  {
+   "q": "Who gave the US the Statue of Liberty?",
+   "say": "Who gave the US the Statue of Liberty?",
+   "options": [
+    "France",
+    "UK",
+    "Spain"
+   ],
+   "answer": 0,
+   "reveal": "France, back in eighteen eighty six."
+  },
+  {
+   "q": "How many months have 28 days?",
+   "say": "Okay, trick question. How many months have twenty eight days?",
+   "options": [
+    "One",
+    "Two",
+    "Twelve"
+   ],
+   "answer": 2,
+   "reveal": "All twelve. Every month has at least twenty eight."
+  }
+ ]
+}

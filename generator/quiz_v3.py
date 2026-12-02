@@ -1,0 +1,297 @@
+"""Brain Blitz quiz Short generator v3 ("creator" edition).
+Goal: feel like a person made it, not a template. Question on screen at frame 0,
+no STOP SCROLLING banner, no emoji spam, no fake subscribe animation, a natural
+Kokoro voice (am_michael, not am_adam) with light room tone, word-by-word captions.
+
+Usage: python3 quiz_v3.py quiz.json out.mp4
+JSON: {"seed": int, "hook": "most people miss #3",
+       "questions": [{"tag": "easy", "q": "...", "say": "spoken version (optional)",
+                      "options": [3 strings], "answer": 0-2, "reveal": "spoken + caption"}],
+       "end_voice": optional}
+"""
+import json, sys, subprocess, wave, os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.signal import fftconvolve, butter, sosfilt
+
+TTS_DIR = os.environ.get("TTS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts"))
+VOICE = os.environ.get("BB_VOICE", "am_michael")
+W, H, FPS, SR = 1080, 1920, 30, 44100
+MONT = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
+EMOJI_F = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+BG = (17, 17, 21); BOX = (38, 38, 46); BOXLINE = (70, 70, 82)
+WHITE, GRAY, DIM = (245, 245, 245), (150, 150, 160), (95, 95, 105)
+GREEN, RED = (46, 204, 113), (235, 77, 75)
+ACCENTS = [(255, 196, 0), (0, 194, 255), (255, 92, 141), (140, 110, 255), (255, 140, 40), (60, 220, 180)]
+TAGC = {"easy": (46, 204, 113), "medium": (255, 170, 0), "hard": (235, 77, 75)}
+TIMER = 2.0
+
+_fc = {}
+def font(size, weight="Black"):
+    k = (size, weight)
+    if k not in _fc:
+        f = ImageFont.truetype(MONT, size); f.set_variation_by_name(weight); _fc[k] = f
+    return _fc[k]
+
+def emoji(ch, size):
+    f = ImageFont.truetype(EMOJI_F, 109); im = Image.new("RGBA", (160, 160))
+    ImageDraw.Draw(im).text((80, 80), ch, font=f, embedded_color=True, anchor="mm")
+    im = im.crop(im.getbbox()); r = size / max(im.size)
+    return im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+
+def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
+
+def wrap(d, text, f, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur: cur = t
+        else: lines.append(cur); cur = w
+    lines.append(cur); return lines
+
+# ---------- background: flat dark + vignette + moving film grain ----------
+def make_bg(seed):
+    y, x = np.mgrid[0:H, 0:W]; r = np.sqrt(((x - W / 2) / W) ** 2 + ((y - H * 0.45) / H) ** 2)
+    v = np.clip(1.15 - r * 0.9, 0.55, 1.1)[..., None]
+    acc = np.array(ACCENTS[seed % len(ACCENTS)]); glow = np.exp(-((y - 600) / 700.0) ** 2)[..., None] * 0.05
+    arr = np.clip(np.array(BG) * v + acc * glow, 0, 255).astype(np.uint8)
+    return Image.fromarray(arr).convert("RGBA")
+
+def grains(n=4):
+    rng = np.random.default_rng(7); out = []
+    for _ in range(n):
+        g = rng.integers(0, 22, (H // 2, W // 2), dtype=np.uint8)
+        a = Image.fromarray(np.dstack([np.full_like(g, 255)] * 3 + [g]), "RGBA").resize((W, H), Image.NEAREST)
+        out.append(a)
+    return out
+
+class Scene:
+    def __init__(s, cfg):
+        s.cfg = cfg; s.seed = cfg.get("seed", 0); s.acc = ACCENTS[s.seed % len(ACCENTS)]
+        s.bg = make_bg(s.seed); s.grain = grains(); s.n = len(cfg["questions"]); s.fi = 0
+
+    def base(s, qi):
+        im = s.bg.copy(); d = ImageDraw.Draw(im)
+        d.text((W // 2, 150), "@brainblitzz", font=font(38, "SemiBold"), fill=GRAY, anchor="mm")
+        for k in range(s.n):  # progress dots
+            cx = W // 2 + (k - (s.n - 1) / 2) * 46
+            col = s.acc if k == qi else ((200, 200, 205) if k < qi else (70, 70, 80))
+            d.ellipse([cx - 9, 215 - 9, cx + 9, 215 + 9], fill=col)
+        return im, d
+
+    def finish(s, im, zoom=1.0):
+        s.fi += 1; im.alpha_composite(s.grain[(s.fi // 2) % len(s.grain)])
+        if zoom != 1.0:
+            w2, h2 = int(W * zoom), int(H * zoom)
+            im = im.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H))
+        return im
+
+    def question(s, qi, it, t, words_shown, phase, t_left=0.0, slide=0.0, cap_words=None):
+        im, d = s.base(qi)
+        ox = int(slide)
+        # tag pill
+        tag = s.cfg["hook"] if (qi == 0 and s.cfg.get("hook")) else it.get("tag", ["easy", "medium", "hard"][min(qi, 2)])
+        tc = TAGC.get(tag.lower(), s.acc); ft = font(40, "ExtraBold"); tw = d.textlength(tag.upper(), font=ft)
+        d.rounded_rectangle([W // 2 - tw / 2 - 30 + ox, 390, W // 2 + tw / 2 + 30 + ox, 460], 35, fill=tc)
+        d.text((W // 2 + ox, 426), tag.upper(), font=ft, fill=(15, 15, 18), anchor="mm")
+        # question, word by word
+        fq = font(82, "Black"); words = it["q"].split(); lines = wrap(d, it["q"], fq, 930)
+        y0 = 700 - (len(lines) - 1) * 52; wi = 0
+        for li, ln in enumerate(lines):
+            lw = ln.split(); x = W // 2 - d.textlength(ln, font=fq) / 2 + ox
+            for w in lw:
+                if wi < words_shown:
+                    d.text((x, y0 + li * 104), w, font=fq, fill=WHITE, anchor="lm")
+                x += d.textlength(w + " ", font=fq); wi += 1
+        # options
+        for k, opt in enumerate(it["options"]):
+            a = 1.0 if phase != "ask" else ease((t - it["_opt_at"] - 0.07 * k) / 0.22)
+            if a <= 0: continue
+            y = 1060 + k * 170 + int((1 - a) * 60); x0, x1 = 90 + ox, W - 90 + ox
+            fill, line, txt, lc = BOX, BOXLINE, WHITE, s.acc
+            if phase == "reveal":
+                if k == it["answer"]: fill, line, txt, lc = GREEN, GREEN, (10, 25, 15), (10, 25, 15)
+                else: fill, line, txt, lc = (28, 28, 34), (45, 45, 52), DIM, DIM
+            d.rounded_rectangle([x0, y, x1, y + 140], 30, fill=fill, outline=line, width=4)
+            d.text((x0 + 70, y + 70), "ABC"[k], font=font(56, "Black"), fill=lc, anchor="mm")
+            d.line([x0 + 125, y + 30, x0 + 125, y + 110], fill=line if phase != "reveal" or k != it["answer"] else (25, 120, 65), width=3)
+            d.text((x0 + 165, y + 70), opt, font=font(58, "Bold"), fill=txt, anchor="lm")
+            if phase == "reveal" and k == it["answer"]:
+                cx, cy = x1 - 65, y + 70
+                d.line([(cx - 24, cy + 2), (cx - 6, cy + 20), (cx + 26, cy - 18)], fill=(10, 25, 15), width=11, joint="curve")
+        # timer bar
+        if phase == "timer":
+            frac = max(0.0, t_left / TIMER); col = s.acc if frac > 0.35 else RED
+            d.rounded_rectangle([90, 1605, W - 90, 1625], 10, fill=(45, 45, 52))
+            d.rounded_rectangle([90, 1605, 90 + max(20, int((W - 180) * frac)), 1625], 10, fill=col)
+            d.text((W // 2, 1690), f"{int(np.ceil(t_left))}", font=font(64, "Black"), fill=col, anchor="mm")
+        if phase == "reveal":
+            fc = font(48, "SemiBold"); cap = it["reveal"]; lines = wrap(d, cap, fc, 900)
+            n_show = len(cap.split()) if cap_words is None else cap_words; wi = 0
+            for li, ln in enumerate(lines):
+                x = W // 2 - d.textlength(ln, font=fc) / 2
+                for w in ln.split():
+                    if wi < n_show: d.text((x, 1640 + li * 64), w, font=fc, fill=(225, 225, 230), anchor="lm")
+                    x += d.textlength(w + " ", font=fc); wi += 1
+        zoom = 1.0 + (0.035 * (1 - ease(t / 0.25)) if phase == "reveal" else 0)
+        return s.finish(im, zoom)
+
+    def end(s, t):
+        im, d = s.base(s.n)
+        a = ease(t / 0.25)
+        d.text((W // 2, 760 + int((1 - a) * 40)), "how many did", font=font(96, "Black"), fill=WHITE, anchor="mm")
+        d.text((W // 2, 870 + int((1 - a) * 40)), "you get?", font=font(96, "Black"), fill=s.acc, anchor="mm")
+        if t > 0.35:
+            for k in range(4):
+                cx = W // 2 + (k - 1.5) * 150; d.rounded_rectangle([cx - 60, 1000, cx + 60, 1110], 24, fill=BOX, outline=BOXLINE, width=4)
+                d.text((cx, 1055), f"{k}/3", font=font(46, "Black"), fill=WHITE, anchor="mm")
+        if t > 0.7:
+            d.text((W // 2, 1230), "comment yours", font=font(50, "SemiBold"), fill=GRAY, anchor="mm")
+            im.alpha_composite(s.arrow, (W // 2 - s.arrow.width // 2, 1290 + int(10 * np.sin(t * 7))))
+        if t > 1.2:
+            d.text((W // 2, 1560), "new one every day · follow", font=font(42, "SemiBold"), fill=DIM, anchor="mm")
+        return s.finish(im)
+
+# ---------- audio ----------
+def tone(f, dur, vol=0.3, decay=8):
+    t = np.arange(int(SR * dur)) / SR; return vol * np.sin(2 * np.pi * f * t) * np.exp(-decay * t)
+
+def tick(rng, hi=False):
+    t = np.arange(int(SR * 0.05)) / SR; n = rng.standard_normal(len(t))
+    return (0.10 * n * np.exp(-140 * t) + tone(2200 if hi else 1700, 0.05, 0.10, 90))
+
+def whoosh(rng, dur=0.28, vol=0.22):
+    n = rng.standard_normal(int(SR * dur)); n = np.convolve(n, np.ones(40) / 40, "same")
+    return vol * n * np.sin(np.linspace(0, np.pi, len(n))) ** 2
+
+def ding():
+    return tone(880, 0.6, 0.16, 6) + np.pad(tone(1320, 0.48, 0.12, 6), (int(0.12 * SR), 0))[: int(0.6 * SR)]
+
+def pop(rng):
+    t = np.arange(int(SR * 0.06)) / SR; return 0.12 * np.sin(2 * np.pi * (500 - 3000 * t) * t) * np.exp(-60 * t)
+
+def music(total, seed):
+    """soft lo-fi bed: rhodes-ish chords + muted kick/hat, heavily low-passed"""
+    rng = np.random.default_rng(seed); key = [0, 2, -3, 5, -1, 3][seed % 6]; beat = 60 / [84, 88, 80, 90, 86, 82][seed % 6]
+    prog = [[[0, 4, 7, 11, 14], [9, 12, 16, 19], [5, 9, 12, 16], [7, 11, 14, 17]],
+            [[9, 12, 16, 19], [5, 9, 12, 16], [0, 4, 7, 11], [7, 11, 14, 17]],
+            [[2, 5, 9, 12], [7, 11, 14, 17], [0, 4, 7, 11], [9, 12, 16, 19]]][seed % 3]
+    hz = lambda s: 261.63 * 2 ** ((s + key) / 12); n = int(SR * (total + 0.5)); out = np.zeros(n)
+    def put(sig, at):
+        i = int(at * SR)
+        if i < n: out[i:i + len(sig)] += sig[: n - i]
+    def keys(fr, dur):
+        t = np.arange(int(SR * dur)) / SR
+        return 0.035 * sum(np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 5 * t)) for f in fr) * np.exp(-0.9 * t) * np.minimum(1, t / 0.02)
+    def kick():
+        t = np.arange(int(SR * 0.25)) / SR; return 0.22 * np.sin(2 * np.pi * (45 + 70 * np.exp(-30 * t)) * t) * np.exp(-14 * t)
+    def hat():
+        x = rng.standard_normal(int(SR * 0.04)); return 0.012 * np.diff(x, prepend=0) * np.exp(-90 * np.arange(len(x)) / SR)
+    t, ci = 0.0, 0
+    while t < total + 0.5:
+        ch = prog[ci % 4]; sw = beat * 0.08 * rng.random()
+        put(keys([hz(c) for c in ch], beat * 4), t + sw)
+        put(0.6 * keys([hz(ch[0] - 24)], beat * 3), t)
+        for b in range(4):
+            if b in (0, 2) or (b == 3 and ci % 2): put(kick(), t + b * beat + (beat / 2 if b == 3 else 0))
+            put(hat(), t + b * beat + beat / 2 + 0.012 * rng.standard_normal())
+        t += 4 * beat; ci += 1
+    out = sosfilt(butter(2, 2500, "low", fs=SR, output="sos"), out)
+    out += 0.003 * rng.standard_normal(n) * 0.5  # vinyl hiss
+    fd = int(SR * 0.5); out[:fd] *= np.linspace(0, 1, fd); out[-fd:] *= np.linspace(1, 0, fd)
+    return out
+
+_K = None
+def say(text, speed=1.08):
+    global _K
+    if _K is None:
+        from kokoro_onnx import Kokoro
+        _K = Kokoro(os.path.join(TTS_DIR, "kokoro-v1.0.onnx"), os.path.join(TTS_DIR, "voices-v1.0.bin"))
+    s, vsr = _K.create(text, voice=VOICE, speed=speed, lang="en-us")
+    s = np.asarray(s, dtype=float); nz = np.where(np.abs(s) > 0.01)[0]
+    if len(nz): s = s[max(0, nz[0] - 200): nz[-1] + 1500]
+    x = np.linspace(0, len(s) - 1, int(len(s) * SR / vsr)); s = np.interp(x, np.arange(len(s)), s)
+    return 0.9 * s / max(1e-6, np.abs(s).max())
+
+def room(v, seed):
+    """make TTS sound mic'd in a room: high-pass, gentle presence, small early reflections + short tail"""
+    rng = np.random.default_rng(seed + 99)
+    v = sosfilt(butter(2, 85, "high", fs=SR, output="sos"), v)
+    t = np.arange(int(SR * 0.35)) / SR; ir = rng.standard_normal(len(t)) * np.exp(-t / 0.07); ir[0] = 0
+    ir = sosfilt(butter(2, 4000, "low", fs=SR, output="sos"), ir); ir /= np.abs(ir).sum() / 3
+    wet = fftconvolve(v, ir)[: len(v)]
+    out = v + 0.10 * wet / max(1e-6, np.abs(wet).max())
+    out = np.tanh(out * 1.4) / np.tanh(1.4)  # soft compression
+    return out
+
+def word_times(text, dur):
+    w = text.split(); wt = np.array([len(x) + 2 for x in w], float); c = np.cumsum(wt) / wt.sum()
+    return [dur * (ci - wt[i] / wt.sum()) for i, ci in enumerate(c)]
+
+# ---------- main ----------
+def main(cfg_path, out):
+    cfg = json.load(open(cfg_path)); qs = cfg["questions"]; n = len(qs)
+    seed = cfg.get("seed", 0); rng = np.random.default_rng(seed); S = Scene(cfg)
+    S.arrow = emoji("👇", 90)
+    spd = lambda: float(rng.uniform(1.1, 1.17))
+    v_q = [say(it.get("say", it["q"]), spd()) for it in qs]
+    v_r = [say(it["reveal"], spd()) for it in qs]
+    v_end = say(cfg.get("end_voice", "So how many'd you get? Be honest."), 1.12)
+    L = lambda s: len(s) / SR
+    q_d = [L(v) + (0.35 if i == 0 else 0.5) for i, v in enumerate(v_q)]; r_d = [max(1.6, L(v) + 0.4) for v in v_r]; end_d = max(2.4, L(v_end) + 0.5)
+    total = sum(q_d) + n * TIMER + sum(r_d) + end_d
+    N = int(SR * (total + 0.6)); sfx = np.zeros(N); vox = np.zeros(N)
+    def add(buf, sig, at, g=1.0):
+        i = int(at * SR)
+        if i < N: buf[i:i + len(sig)] += g * sig[: N - i]
+    proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                             out + "_v.mp4"], stdin=subprocess.PIPE)
+    done = [0]
+    def run(dur, fn):
+        s0 = done[0]; tgt = int(round((s0 / FPS + dur) * FPS))
+        for f in range(s0, tgt): proc.stdin.write(fn((f - s0) / FPS).convert("RGB").tobytes())
+        done[0] = tgt
+    t0 = 0.0
+    for i, it in enumerate(qs):
+        vstart = 0.05 if i == 0 else 0.25
+        wts = word_times(it["q"], L(v_q[i]) * 0.92); it["_opt_at"] = 0.25 if i == 0 else vstart + L(v_q[i]) * 0.6
+        if i > 0: add(sfx, whoosh(rng), t0)
+        add(vox, v_q[i], t0 + vstart)
+        for k in range(3): add(sfx, pop(rng), t0 + it["_opt_at"] + 0.07 * k)
+        def fq(t, i=i, it=it, wts=wts, vstart=vstart):
+            ws = sum(1 for w in wts if t >= vstart + w - 0.05)
+            if i == 0: ws = max(ws, len(wts))  # frame 0 already shows the full first question (hook)
+            slide = (1 - ease(t / 0.22)) * 1100 if i > 0 else 0
+            return S.question(i, it, t, ws, "ask", slide=slide)
+        run(q_d[i], fq)
+        ts = t0 + q_d[i]
+        for k in range(5): add(sfx, tick(rng, k % 2 == 0), ts + k * 0.4)
+        run(TIMER, lambda t, i=i, it=it: S.question(i, it, t, 99, "timer", t_left=TIMER - t))
+        rt = ts + TIMER
+        add(sfx, ding(), rt); add(vox, v_r[i], rt + 0.18)
+        rw = word_times(it["reveal"], L(v_r[i]) * 0.95)
+        run(r_d[i], lambda t, i=i, it=it, rw=rw: _rev(S, i, it, t, rw))
+        t0 = rt + r_d[i]
+    add(sfx, whoosh(rng), t0); add(vox, v_end, t0 + 0.2)
+    run(end_d, lambda t: S.end(t))
+    proc.stdin.close(); proc.wait()
+    vox = room(vox, seed)
+    env = np.convolve(np.abs(vox), np.ones(4410) / 4410, mode="same"); duck = 1 - 0.55 * np.clip(env / 0.05, 0, 1)
+    mus = music(total, seed)[:N]; mus = np.pad(mus, (0, N - len(mus)))
+    audio = 0.6 * sfx + 1.0 * vox + 0.75 * mus * duck
+    audio = audio / max(1.0, np.abs(audio).max() / 0.92)
+    with wave.open(out + "_a.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((audio * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out + "_v.mp4", "-i", out + "_a.wav", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
+    os.remove(out + "_v.mp4"); os.remove(out + "_a.wav")
+    print("done", out, round(total, 1), "s")
+
+def _rev(S, i, it, t, rw):
+    # caption words appear as they're spoken (voice starts 0.18s after reveal)
+    shown = sum(1 for w in rw if t >= 0.18 + w - 0.05)
+    return S.question(i, it, t, 99, "reveal", cap_words=shown)
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

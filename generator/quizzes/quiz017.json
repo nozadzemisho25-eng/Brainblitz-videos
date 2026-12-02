@@ -1,0 +1,39 @@
+{
+ "seed": 17,
+ "hook": "most people miss #3",
+ "questions": [
+  {
+   "q": "Which animal is the tallest?",
+   "say": "Most people miss number three. First, which animal is the tallest?",
+   "options": [
+    "Elephant",
+    "Giraffe",
+    "Camel"
+   ],
+   "answer": 1,
+   "reveal": "Giraffe. Easy warm-up."
+  },
+  {
+   "q": "What's the capital of Canada?",
+   "say": "Number two. What's the capital of Canada?",
+   "options": [
+    "Toronto",
+    "Vancouver",
+    "Ottawa"
+   ],
+   "answer": 2,
+   "reveal": "Ottawa. Not Toronto, I know."
+  },
+  {
+   "q": "What's the largest desert on Earth?",
+   "say": "Last one. What's the largest desert on Earth?",
+   "options": [
+    "Sahara",
+    "Antarctica",
+    "Gobi"
+   ],
+   "answer": 1,
+   "reveal": "Antarctica. Deserts are about rain, not heat."
+  }
+ ]
+}

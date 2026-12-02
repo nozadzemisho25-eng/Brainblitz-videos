@@ -1,0 +1,39 @@
+{
+ "seed": 20,
+ "hook": "most people miss #2",
+ "questions": [
+  {
+   "q": "What's the largest organ in your body?",
+   "say": "Most people miss number two. What's the largest organ in your body?",
+   "options": [
+    "Liver",
+    "Skin",
+    "Brain"
+   ],
+   "answer": 1,
+   "reveal": "Your skin. You're wearing it."
+  },
+  {
+   "q": "Which fruit is actually a berry?",
+   "say": "Which of these is actually a berry?",
+   "options": [
+    "Strawberry",
+    "Banana",
+    "Cherry"
+   ],
+   "answer": 1,
+   "reveal": "Banana. And strawberries aren't berries. Yeah."
+  },
+  {
+   "q": "How many bones does a shark have?",
+   "say": "Last one. How many bones does a shark have?",
+   "options": [
+    "Zero",
+    "About 300",
+    "About 1000"
+   ],
+   "answer": 0,
+   "reveal": "Zero. Sharks are all cartilage."
+  }
+ ]
+}

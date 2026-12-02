@@ -1,0 +1,39 @@
+{
+ "seed": 22,
+ "hook": "you'll get #1. #3 though...",
+ "questions": [
+  {
+   "q": "What's H2O better known as?",
+   "say": "You'll get number one. Number three though. What's H two O better known as?",
+   "options": [
+    "Salt",
+    "Water",
+    "Oxygen"
+   ],
+   "answer": 1,
+   "reveal": "Water. Told you."
+  },
+  {
+   "q": "What's the capital of Turkey?",
+   "say": "What's the capital of Turkey?",
+   "options": [
+    "Istanbul",
+    "Ankara",
+    "Izmir"
+   ],
+   "answer": 1,
+   "reveal": "Ankara. Everyone says Istanbul."
+  },
+  {
+   "q": "What's the most common blood type?",
+   "say": "Last one. What's the most common blood type?",
+   "options": [
+    "A+",
+    "O+",
+    "AB-"
+   ],
+   "answer": 1,
+   "reveal": "O positive."
+  }
+ ]
+}

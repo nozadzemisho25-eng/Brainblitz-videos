@@ -1,0 +1,39 @@
+{
+ "seed": 25,
+ "hook": "#2 gets everyone",
+ "questions": [
+  {
+   "q": "Which bird is a symbol of peace?",
+   "say": "Number two gets everyone. Which bird is a symbol of peace?",
+   "options": [
+    "Eagle",
+    "Dove",
+    "Crow"
+   ],
+   "answer": 1,
+   "reveal": "The dove."
+  },
+  {
+   "q": "What's a group of crows called?",
+   "say": "What's a group of crows called?",
+   "options": [
+    "A pack",
+    "A murder",
+    "A parade"
+   ],
+   "answer": 1,
+   "reveal": "A murder. Dark, right?"
+  },
+  {
+   "q": "Which country has the most time zones?",
+   "say": "Last one. Which country has the most time zones?",
+   "options": [
+    "Russia",
+    "USA",
+    "France"
+   ],
+   "answer": 2,
+   "reveal": "France. Because of all its overseas territories."
+  }
+ ]
+}

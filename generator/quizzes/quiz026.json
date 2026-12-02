@@ -1,0 +1,39 @@
+{
+ "seed": 26,
+ "hook": "most people miss #3",
+ "questions": [
+  {
+   "q": "What's the capital of Italy?",
+   "say": "Most people miss number three. What's the capital of Italy?",
+   "options": [
+    "Milan",
+    "Rome",
+    "Venice"
+   ],
+   "answer": 1,
+   "reveal": "Rome. Freebie."
+  },
+  {
+   "q": "Where's the smallest bone in your body?",
+   "say": "Where's the smallest bone in your body?",
+   "options": [
+    "Toe",
+    "Nose",
+    "Ear"
+   ],
+   "answer": 2,
+   "reveal": "In your ear. It's called the stapes."
+  },
+  {
+   "q": "Which came first: the lighter or the match?",
+   "say": "Last one. Which came first, the lighter or the match?",
+   "options": [
+    "Lighter",
+    "Match",
+    "Same year"
+   ],
+   "answer": 0,
+   "reveal": "The lighter, by a few years."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "seed": 23,
+ "hook": "most people miss #3",
+ "questions": [
+  {
+   "q": "How many days are in June?",
+   "say": "Most people miss number three. How many days are in June?",
+   "options": [
+    "29",
+    "30",
+    "31"
+   ],
+   "answer": 1,
+   "reveal": "Thirty."
+  },
+  {
+   "q": "What color is a giraffe's tongue?",
+   "say": "What color is a giraffe's tongue?",
+   "options": [
+    "Pink",
+    "Orange",
+    "Purple"
+   ],
+   "answer": 2,
+   "reveal": "Dark purple. Kind of blue-black, actually."
+  },
+  {
+   "q": "Which planet spins backwards?",
+   "say": "Last one. Which planet spins backwards?",
+   "options": [
+    "Mars",
+    "Venus",
+    "Jupiter"
+   ],
+   "answer": 1,
+   "reveal": "Venus. The sun rises in the west there."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "seed": 21,
+ "hook": "only geniuses get #3",
+ "questions": [
+  {
+   "q": "Which is the largest continent?",
+   "say": "Only geniuses get number three. Which is the largest continent?",
+   "options": [
+    "Africa",
+    "Asia",
+    "Europe"
+   ],
+   "answer": 1,
+   "reveal": "Asia. Warm-up done."
+  },
+  {
+   "q": "How many players per basketball team are on court?",
+   "say": "How many players per team are on a basketball court?",
+   "options": [
+    "Five",
+    "Six",
+    "Seven"
+   ],
+   "answer": 0,
+   "reveal": "Five each side."
+  },
+  {
+   "q": "What's older: Oxford University or the Aztec Empire?",
+   "say": "Now, which is older? Oxford University, or the Aztec Empire?",
+   "options": [
+    "Oxford",
+    "Aztec Empire",
+    "Same age"
+   ],
+   "answer": 0,
+   "reveal": "Oxford, by about two hundred years."
+  }
+ ]
+}

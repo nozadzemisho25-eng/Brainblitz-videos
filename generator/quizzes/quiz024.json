@@ -1,0 +1,39 @@
+{
+ "seed": 24,
+ "hook": "1 in 10 get all 3",
+ "questions": [
+  {
+   "q": "What do caterpillars turn into?",
+   "say": "One in ten get all three. What do caterpillars turn into?",
+   "options": [
+    "Bees",
+    "Butterflies",
+    "Beetles"
+   ],
+   "answer": 1,
+   "reveal": "Butterflies. Or moths."
+  },
+  {
+   "q": "Which ocean is the Bermuda Triangle in?",
+   "say": "Which ocean is the Bermuda Triangle in?",
+   "options": [
+    "Pacific",
+    "Indian",
+    "Atlantic"
+   ],
+   "answer": 2,
+   "reveal": "The Atlantic."
+  },
+  {
+   "q": "What's the dot on a lowercase i called?",
+   "say": "Okay, nobody knows this. What's the dot on a lowercase i called?",
+   "options": [
+    "Tittle",
+    "Jot",
+    "Speck"
+   ],
+   "answer": 0,
+   "reveal": "A tittle. That's the real word."
+  }
+ ]
+}
