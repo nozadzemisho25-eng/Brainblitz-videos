@@ -19,10 +19,12 @@ VOICE = os.environ.get("BB_VOICE", "am_michael")
 W, H, FPS, SR = 1080, 1920, 30, 44100
 MONT = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
 EMOJI_F = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
-BG = (17, 17, 21); BOX = (38, 38, 46); BOXLINE = (70, 70, 82)
-WHITE, GRAY, DIM = (245, 245, 245), (150, 150, 160), (95, 95, 105)
+P1, P2 = (88, 28, 220), (190, 40, 210)  # colourful purple->magenta gradient (classic Brain Blitz look)
+YEL, DARK = (255, 214, 10), (30, 10, 70)
+BOX = YEL; BOXLINE = DARK
+WHITE, GRAY, DIM = (255, 255, 255), (235, 220, 255), (200, 180, 240)
 GREEN, RED = (46, 204, 113), (235, 77, 75)
-ACCENTS = [(255, 196, 0), (0, 194, 255), (255, 92, 141), (140, 110, 255), (255, 140, 40), (60, 220, 180)]
+ACCENTS = [YEL]
 TAGC = {"easy": (46, 204, 113), "medium": (255, 170, 0), "hard": (235, 77, 75)}
 TIMER = 2.0
 
@@ -49,18 +51,22 @@ def wrap(d, text, f, maxw):
         else: lines.append(cur); cur = w
     lines.append(cur); return lines
 
-# ---------- background: flat dark + vignette + moving film grain ----------
+# ---------- background: bright purple->magenta gradient with faint "?" marks ----------
 def make_bg(seed):
-    y, x = np.mgrid[0:H, 0:W]; r = np.sqrt(((x - W / 2) / W) ** 2 + ((y - H * 0.45) / H) ** 2)
-    v = np.clip(1.15 - r * 0.9, 0.55, 1.1)[..., None]
-    acc = np.array(ACCENTS[seed % len(ACCENTS)]); glow = np.exp(-((y - 600) / 700.0) ** 2)[..., None] * 0.05
-    arr = np.clip(np.array(BG) * v + acc * glow, 0, 255).astype(np.uint8)
-    return Image.fromarray(arr).convert("RGBA")
+    y = np.linspace(0, 1, H)[:, None]; x = np.linspace(0, 1, W)[None, :]
+    t = (x * 0.4 + y * 0.6)[..., None]
+    arr = (np.array(P1) + (np.array(P2) - np.array(P1)) * t).astype(np.uint8)
+    img = Image.fromarray(arr).convert("RGBA")
+    ov = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(ov); rng = np.random.default_rng(seed)
+    for _ in range(40):
+        d.text((int(rng.integers(0, W)), int(rng.integers(0, H))), "?", font=font(int(rng.integers(50, 130)), "Black"),
+               fill=(255, 255, 255, 35), anchor="mm")
+    return Image.alpha_composite(img, ov)
 
 def grains(n=4):
     rng = np.random.default_rng(7); out = []
     for _ in range(n):
-        g = rng.integers(0, 22, (H // 2, W // 2), dtype=np.uint8)
+        g = rng.integers(0, 8, (H // 2, W // 2), dtype=np.uint8)
         a = Image.fromarray(np.dstack([np.full_like(g, 255)] * 3 + [g]), "RGBA").resize((W, H), Image.NEAREST)
         out.append(a)
     return out
@@ -75,7 +81,7 @@ class Scene:
         d.text((W // 2, 150), "@brainblitzz", font=font(38, "SemiBold"), fill=GRAY, anchor="mm")
         for k in range(s.n):  # progress dots
             cx = W // 2 + (k - (s.n - 1) / 2) * 46
-            col = s.acc if k == qi else ((200, 200, 205) if k < qi else (70, 70, 80))
+            col = s.acc if k == qi else (WHITE if k < qi else (130, 90, 200))
             d.ellipse([cx - 9, 215 - 9, cx + 9, 215 + 9], fill=col)
         return im, d
 
@@ -92,7 +98,7 @@ class Scene:
         # tag pill
         tag = s.cfg["hook"] if (qi == 0 and s.cfg.get("hook")) else it.get("tag", ["easy", "medium", "hard"][min(qi, 2)])
         tc = TAGC.get(tag.lower(), s.acc); ft = font(40, "ExtraBold"); tw = d.textlength(tag.upper(), font=ft)
-        d.rounded_rectangle([W // 2 - tw / 2 - 30 + ox, 390, W // 2 + tw / 2 + 30 + ox, 460], 35, fill=tc)
+        d.rounded_rectangle([W // 2 - tw / 2 - 30 + ox, 390, W // 2 + tw / 2 + 30 + ox, 460], 35, fill=tc, outline=DARK, width=5)
         d.text((W // 2 + ox, 426), tag.upper(), font=ft, fill=(15, 15, 18), anchor="mm")
         # question, word by word
         fq = font(82, "Black"); words = it["q"].split(); lines = wrap(d, it["q"], fq, 930)
@@ -101,37 +107,37 @@ class Scene:
             lw = ln.split(); x = W // 2 - d.textlength(ln, font=fq) / 2 + ox
             for w in lw:
                 if wi < words_shown:
-                    d.text((x, y0 + li * 104), w, font=fq, fill=WHITE, anchor="lm")
+                    d.text((x, y0 + li * 104), w, font=fq, fill=WHITE, anchor="lm", stroke_width=7, stroke_fill=DARK)
                 x += d.textlength(w + " ", font=fq); wi += 1
         # options
         for k, opt in enumerate(it["options"]):
             a = 1.0 if phase != "ask" else ease((t - it["_opt_at"] - 0.07 * k) / 0.22)
             if a <= 0: continue
             y = 1060 + k * 170 + int((1 - a) * 60); x0, x1 = 90 + ox, W - 90 + ox
-            fill, line, txt, lc = BOX, BOXLINE, WHITE, s.acc
+            fill, line, txt, lc = BOX, BOXLINE, DARK, DARK
             if phase == "reveal":
-                if k == it["answer"]: fill, line, txt, lc = GREEN, GREEN, (10, 25, 15), (10, 25, 15)
-                else: fill, line, txt, lc = (28, 28, 34), (45, 45, 52), DIM, DIM
-            d.rounded_rectangle([x0, y, x1, y + 140], 30, fill=fill, outline=line, width=4)
+                if k == it["answer"]: fill, line, txt, lc = GREEN, DARK, WHITE, WHITE
+                else: fill, line, txt, lc = (150, 120, 200), DARK, (90, 70, 140), (90, 70, 140)
+            d.rounded_rectangle([x0, y, x1, y + 140], 70, fill=fill, outline=line, width=7)
             d.text((x0 + 70, y + 70), "ABC"[k], font=font(56, "Black"), fill=lc, anchor="mm")
-            d.line([x0 + 125, y + 30, x0 + 125, y + 110], fill=line if phase != "reveal" or k != it["answer"] else (25, 120, 65), width=3)
+            d.line([x0 + 125, y + 30, x0 + 125, y + 110], fill=line, width=4)
             d.text((x0 + 165, y + 70), opt, font=font(58, "Bold"), fill=txt, anchor="lm")
             if phase == "reveal" and k == it["answer"]:
                 cx, cy = x1 - 65, y + 70
-                d.line([(cx - 24, cy + 2), (cx - 6, cy + 20), (cx + 26, cy - 18)], fill=(10, 25, 15), width=11, joint="curve")
+                d.line([(cx - 24, cy + 2), (cx - 6, cy + 20), (cx + 26, cy - 18)], fill=WHITE, width=11, joint="curve")
         # timer bar
         if phase == "timer":
             frac = max(0.0, t_left / TIMER); col = s.acc if frac > 0.35 else RED
-            d.rounded_rectangle([90, 1605, W - 90, 1625], 10, fill=(45, 45, 52))
+            d.rounded_rectangle([90, 1605, W - 90, 1625], 10, fill=DARK)
             d.rounded_rectangle([90, 1605, 90 + max(20, int((W - 180) * frac)), 1625], 10, fill=col)
-            d.text((W // 2, 1690), f"{int(np.ceil(t_left))}", font=font(64, "Black"), fill=col, anchor="mm")
+            d.text((W // 2, 1690), f"{int(np.ceil(t_left))}", font=font(64, "Black"), fill=col, anchor="mm", stroke_width=5, stroke_fill=DARK)
         if phase == "reveal":
             fc = font(48, "SemiBold"); cap = it["reveal"]; lines = wrap(d, cap, fc, 900)
             n_show = len(cap.split()) if cap_words is None else cap_words; wi = 0
             for li, ln in enumerate(lines):
                 x = W // 2 - d.textlength(ln, font=fc) / 2
                 for w in ln.split():
-                    if wi < n_show: d.text((x, 1640 + li * 64), w, font=fc, fill=(225, 225, 230), anchor="lm")
+                    if wi < n_show: d.text((x, 1640 + li * 64), w, font=fc, fill=WHITE, anchor="lm", stroke_width=5, stroke_fill=DARK)
                     x += d.textlength(w + " ", font=fc); wi += 1
         zoom = 1.0 + (0.035 * (1 - ease(t / 0.25)) if phase == "reveal" else 0)
         return s.finish(im, zoom)
@@ -139,12 +145,12 @@ class Scene:
     def end(s, t):
         im, d = s.base(s.n)
         a = ease(t / 0.25)
-        d.text((W // 2, 760 + int((1 - a) * 40)), "how many did", font=font(96, "Black"), fill=WHITE, anchor="mm")
-        d.text((W // 2, 870 + int((1 - a) * 40)), "you get?", font=font(96, "Black"), fill=s.acc, anchor="mm")
+        d.text((W // 2, 760 + int((1 - a) * 40)), "how many did", font=font(96, "Black"), fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=DARK)
+        d.text((W // 2, 870 + int((1 - a) * 40)), "you get?", font=font(96, "Black"), fill=s.acc, anchor="mm", stroke_width=7, stroke_fill=DARK)
         if t > 0.35:
             for k in range(4):
-                cx = W // 2 + (k - 1.5) * 150; d.rounded_rectangle([cx - 60, 1000, cx + 60, 1110], 24, fill=BOX, outline=BOXLINE, width=4)
-                d.text((cx, 1055), f"{k}/3", font=font(46, "Black"), fill=WHITE, anchor="mm")
+                cx = W // 2 + (k - 1.5) * 150; d.rounded_rectangle([cx - 60, 1000, cx + 60, 1110], 24, fill=BOX, outline=BOXLINE, width=6)
+                d.text((cx, 1055), f"{k}/3", font=font(46, "Black"), fill=DARK, anchor="mm")
         if t > 0.7:
             d.text((W // 2, 1230), "comment yours", font=font(50, "SemiBold"), fill=GRAY, anchor="mm")
             im.alpha_composite(s.arrow, (W // 2 - s.arrow.width // 2, 1290 + int(10 * np.sin(t * 7))))

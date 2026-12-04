@@ -1,11 +1,12 @@
 # Brain Blitz weekly batch
 
 ## CURRENT STYLE: v3 "creator" edition (Dec 2026) — use generator/quiz_v3.py
-Why: v2 looked like a Canva template + robotic voice. v3 = dark minimal look, question on screen at frame 0,
+COLOURS: keep the bright purple->magenta gradient + yellow answer pills (owner asked for colour back, Dec 4 2026 — no dark backgrounds). Output names use _v4.mp4.
+Why: v2 looked like a Canva template + robotic voice. v3 = question on screen at frame 0,
 hook as a small pill (no STOP SCROLLING banner), word-by-word captions, timer bar + ticks (no drumroll/3-2-1 voice),
 casual spoken lines, Kokoro voice am_michael (am_adam is Kokoro's lowest-graded voice) with room tone, quiet lo-fi bed,
 no emoji spam, no fake subscribe animation. Target 23-26s.
-Render: `TTS_DIR=generator/tts python3 generator/quiz_v3.py generator/quizzes/quiz017.json brainblitz_017_v3.mp4`
+Render: `TTS_DIR=generator/tts python3 generator/quiz_v3.py generator/quizzes/quiz017.json brainblitz_027_v4.mp4`
 v3 JSON: {"seed", "hook", "questions": [{"q", "say" (spoken, Q1 includes the hook), "options"[3], "answer", "reveal" (spoken + caption, casual, numbers as words)}]}
 Q1 easy, Q2 medium, Q3 surprising "wait, really?" fact that drives comments. Vary the Buffer caption per video.
 
