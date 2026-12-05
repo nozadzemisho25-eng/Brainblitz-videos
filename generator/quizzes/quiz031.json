@@ -1,0 +1,71 @@
+{
+ "seed": 31,
+ "level": 31,
+ "hook": "99% miss #3",
+ "questions": [
+  {
+   "q": "How many wheels does a bicycle have?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "reveal": "Two. Come on."
+  },
+  {
+   "q": "What's the biggest bone in your body?",
+   "options": [
+    "Skull",
+    "Thigh bone",
+    "Spine"
+   ],
+   "answer": 1,
+   "reveal": "The thigh bone."
+  },
+  {
+   "q": "Which planet has a longer day?",
+   "options": [
+    "Earth",
+    "Mars",
+    "Same"
+   ],
+   "answer": 1,
+   "reveal": "Mars! By about 40 minutes."
+  }
+ ],
+ "el": {
+  "file": "voice/quiz031.mp3",
+  "speed": 1.12,
+  "segments": [
+   [
+    0.0,
+    6.08
+   ],
+   [
+    6.24,
+    8.2
+   ],
+   [
+    8.4,
+    10.28
+   ],
+   [
+    10.48,
+    11.88
+   ],
+   [
+    11.92,
+    16.0
+   ],
+   [
+    16.011,
+    18.32
+   ],
+   [
+    18.333,
+    23.2
+   ]
+  ]
+ }
+}

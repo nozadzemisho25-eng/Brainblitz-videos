@@ -1,0 +1,71 @@
+{
+ "seed": 28,
+ "level": 28,
+ "hook": "only 5% get #3",
+ "questions": [
+  {
+   "q": "What's frozen water called?",
+   "options": [
+    "Steam",
+    "Ice",
+    "Fog"
+   ],
+   "answer": 1,
+   "reveal": "Ice. Easy."
+  },
+  {
+   "q": "Which country is shaped like a boot?",
+   "options": [
+    "Italy",
+    "Spain",
+    "Greece"
+   ],
+   "answer": 0,
+   "reveal": "Italy!"
+  },
+  {
+   "q": "Which is bigger?",
+   "options": [
+    "Pluto",
+    "The Moon",
+    "Same size"
+   ],
+   "answer": 1,
+   "reveal": "The Moon! Pluto's tiny."
+  }
+ ],
+ "el": {
+  "file": "voice/quiz028.mp3",
+  "speed": 1.12,
+  "segments": [
+   [
+    0.0,
+    5.76
+   ],
+   [
+    5.92,
+    8.08
+   ],
+   [
+    8.32,
+    10.36
+   ],
+   [
+    10.56,
+    11.24
+   ],
+   [
+    11.44,
+    14.76
+   ],
+   [
+    14.96,
+    17.08
+   ],
+   [
+    17.28,
+    22.8
+   ]
+  ]
+ }
+}

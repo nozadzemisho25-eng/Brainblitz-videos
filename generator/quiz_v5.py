@@ -272,6 +272,13 @@ def el_segments(cfg, base):
     """cfg['el'] = {"file": mp3 path (relative to repo root), "words": [{text,start,end}], "lines": [7 strings]}
     lines order: q1, r1, q2, r2, q3, r3, end. Returns 7 numpy clips."""
     el = cfg["el"]; sp = el.get("speed", 1.12); a = load_mp3(os.path.join(base, el["file"]), sp)
+    if "segments" in el:  # simple form: [[start, end], ...] for the 7 lines, in seconds of the original file
+        out = []
+        for s0, s1 in el["segments"]:
+            i0 = max(0, int((s0 / sp - 0.04) * SR)); i1 = min(len(a), int((s1 / sp + 0.10) * SR))
+            c = a[i0:i1].copy(); f = int(0.012 * SR); c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f)
+            out.append(0.95 * c / max(1e-6, np.abs(c).max()))
+        return out
     words = [dict(w, start=w["start"] / sp, end=w["end"] / sp) for w in el["words"]]  # tags like [laughs] are kept: they can be real sounds
     clips, k = [], 0
     for line in el["lines"]:

@@ -1,0 +1,71 @@
+{
+ "seed": 30,
+ "level": 30,
+ "hook": "only 1 in 10 get #3",
+ "questions": [
+  {
+   "q": "What's a baby dog called?",
+   "options": [
+    "Kitten",
+    "Puppy",
+    "Cub"
+   ],
+   "answer": 1,
+   "reveal": "A puppy. Too easy."
+  },
+  {
+   "q": "What's the capital of France?",
+   "options": [
+    "Paris",
+    "Lyon",
+    "Nice"
+   ],
+   "answer": 0,
+   "reveal": "Paris."
+  },
+  {
+   "q": "What's older?",
+   "options": [
+    "Trees",
+    "Sharks",
+    "Same age"
+   ],
+   "answer": 1,
+   "reveal": "Sharks! By millions of years."
+  }
+ ],
+ "el": {
+  "file": "voice/quiz030.mp3",
+  "speed": 1.12,
+  "segments": [
+   [
+    0.0,
+    5.24
+   ],
+   [
+    5.44,
+    8.16
+   ],
+   [
+    8.187,
+    9.72
+   ],
+   [
+    9.92,
+    10.68
+   ],
+   [
+    10.88,
+    14.4
+   ],
+   [
+    14.44,
+    16.84
+   ],
+   [
+    17.04,
+    22.4
+   ]
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "seed": 29,
+ "level": 29,
+ "hook": "nobody gets #3",
+ "questions": [
+  {
+   "q": "Which fruit keeps the doctor away?",
+   "options": [
+    "Banana",
+    "Orange",
+    "Apple"
+   ],
+   "answer": 2,
+   "reveal": "An apple a day."
+  },
+  {
+   "q": "How many legs does an octopus have?",
+   "options": [
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 1,
+   "reveal": "Eight."
+  },
+  {
+   "q": "Which country has the most pyramids?",
+   "options": [
+    "Egypt",
+    "Mexico",
+    "Sudan"
+   ],
+   "answer": 2,
+   "reveal": "Sudan! Not Egypt."
+  }
+ ],
+ "el": {
+  "file": "voice/quiz029.mp3",
+  "speed": 1.12,
+  "segments": [
+   [
+    0.0,
+    5.52
+   ],
+   [
+    5.68,
+    7.48
+   ],
+   [
+    7.76,
+    9.96
+   ],
+   [
+    10.16,
+    10.8
+   ],
+   [
+    11.04,
+    14.57
+   ],
+   [
+    14.58,
+    16.48
+   ],
+   [
+    16.64,
+    21.6
+   ]
+  ]
+ }
+}

@@ -2,7 +2,8 @@
 
 ## CURRENT STYLE: v5 "level" edition (Dec 5 2026) — use generator/quiz_v5.py
 - Voice: ElevenLabs Adam (voice_id pNInz6obpgDQGcFmaJgB, model eleven_v4, generations_count 1) with emotion tags ([excited], [laughs], [surprised]...). The whole video is ONE speech call; word timings from the run status go into the quiz JSON under "el".
-- Get the mp3 into the repo: dispatch .github/workflows/fetch-audio.yml (inputs url = ElevenLabs media url, path = voice/quizNNN.mp3), then pull.
+- Get the mp3 into the repo: dispatch .github/workflows/fetch-audio.yml (inputs url = ElevenLabs media url, path = voice/quizNNN.mp3), then pull. Dispatch ONE AT A TIME and wait for each to finish (GitHub cancels a second queued run).
+- Simple timing form: el.segments = [[start,end] x7] from the word timings (first token start, last token end of each line).
 - Every video is a LEVEL (level = video number). Hook pill on Q1 e.g. "90% fail #3". Voice opens "Level N. ..." and ends "Got all three? Subscribe. You're in the top ten percent. Level N+1 is harder."
 - el.lines = 7 lines (q1, r1, q2, r2, q3, r3, end) whose tokens match the words list 1:1; prefix a token with ~ to cut it from the video.
 - Render: `BB_TIMER=1.5 python3 generator/quiz_v5.py generator/quizzes/quiz027.json brainblitz_027_v5.mp4`
