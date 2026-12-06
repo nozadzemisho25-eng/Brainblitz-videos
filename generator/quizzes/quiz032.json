@@ -1,0 +1,40 @@
+{
+ "hook": "Only 1% get all 3 right",
+ "hook_voice": "Stop scrolling! Only one percent of people get all three right.",
+ "seed": 32,
+ "questions": [
+  {
+   "q": "What's the capital of Spain?",
+   "options": [
+    "Barcelona",
+    "Madrid",
+    "Seville"
+   ],
+   "answer": 1,
+   "roast": "Madrid! Barcelona fans, please put down the pitchforks.",
+   "emoji": "⚽"
+  },
+  {
+   "q": "How many sides does a triangle have?",
+   "options": [
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "roast": "Three! It's literally in the name, my friend.",
+   "emoji": "📐"
+  },
+  {
+   "q": "Which animal has a trunk?",
+   "options": [
+    "Rhino",
+    "Hippo",
+    "Elephant"
+   ],
+   "answer": 2,
+   "roast": "Elephant! The only nose that doubles as a garden hose.",
+   "emoji": "🐘"
+  }
+ ]
+}

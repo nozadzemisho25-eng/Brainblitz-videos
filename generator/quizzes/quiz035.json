@@ -1,0 +1,40 @@
+{
+ "hook": "Only geniuses get #3",
+ "hook_voice": "Stop scrolling! Only geniuses get number three.",
+ "seed": 35,
+ "questions": [
+  {
+   "q": "What do pandas mostly eat?",
+   "options": [
+    "Bamboo",
+    "Fish",
+    "Berries"
+   ],
+   "answer": 0,
+   "roast": "Bamboo! Twelve hours a day. Same energy as me with snacks.",
+   "emoji": "🐼"
+  },
+  {
+   "q": "How many zeros are in one million?",
+   "options": [
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "roast": "Six! Sadly, not the number of zeros in my bank balance.",
+   "emoji": "💸"
+  },
+  {
+   "q": "Which planet is farthest from the Sun?",
+   "options": [
+    "Saturn",
+    "Uranus",
+    "Neptune"
+   ],
+   "answer": 2,
+   "roast": "Neptune! So far away, it never answers its texts.",
+   "emoji": "🔭"
+  }
+ ]
+}

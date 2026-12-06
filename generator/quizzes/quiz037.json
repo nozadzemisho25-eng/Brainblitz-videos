@@ -1,0 +1,40 @@
+{
+ "hook": "Bet you can't get #1",
+ "hook_voice": "Stop scrolling! I bet you can't get number one.",
+ "seed": 37,
+ "questions": [
+  {
+   "q": "At what °C does water freeze?",
+   "options": [
+    "32",
+    "10",
+    "0"
+   ],
+   "answer": 2,
+   "roast": "Zero! Thirty-two is just Fahrenheit showing off.",
+   "emoji": "🧊"
+  },
+  {
+   "q": "Which country is home to kangaroos?",
+   "options": [
+    "Australia",
+    "Austria",
+    "Brazil"
+   ],
+   "answer": 0,
+   "roast": "Australia! Austria has mountains, not boxing kangaroos.",
+   "emoji": "🦘"
+  },
+  {
+   "q": "Which is the coldest continent?",
+   "options": [
+    "Asia",
+    "Antarctica",
+    "Europe"
+   ],
+   "answer": 1,
+   "roast": "Antarctica! Penguins wear tuxedos there for a reason.",
+   "emoji": "🐧"
+  }
+ ]
+}

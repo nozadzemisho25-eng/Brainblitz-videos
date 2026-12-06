@@ -1,0 +1,40 @@
+{
+ "hook": "Can you get 3 out of 3?",
+ "hook_voice": "Stop scrolling! Can you get all three out of three?",
+ "seed": 34,
+ "questions": [
+  {
+   "q": "What's the longest river in Africa?",
+   "options": [
+    "Congo",
+    "Niger",
+    "Nile"
+   ],
+   "answer": 2,
+   "roast": "The Nile! Basically Africa's longest water slide.",
+   "emoji": "🌊"
+  },
+  {
+   "q": "How many cents are in a dollar?",
+   "options": [
+    "100",
+    "50",
+    "1000"
+   ],
+   "answer": 0,
+   "roast": "One hundred! Sadly, none of them are in my wallet.",
+   "emoji": "💰"
+  },
+  {
+   "q": "Which organ pumps your blood?",
+   "options": [
+    "Lungs",
+    "Heart",
+    "Liver"
+   ],
+   "answer": 1,
+   "roast": "The heart! Working overtime since day one, zero vacation.",
+   "emoji": "💓"
+  }
+ ]
+}

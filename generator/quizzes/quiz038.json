@@ -1,0 +1,40 @@
+{
+ "hook": "Only 2% get all 3",
+ "hook_voice": "Stop scrolling! Only two percent of people get all three.",
+ "seed": 38,
+ "questions": [
+  {
+   "q": "How many sides does an octagon have?",
+   "options": [
+    "6",
+    "8",
+    "10"
+   ],
+   "answer": 1,
+   "roast": "Eight! Every stop sign has been yelling it for years.",
+   "emoji": "🛑"
+  },
+  {
+   "q": "Which gas do humans breathe out?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Helium"
+   ],
+   "answer": 0,
+   "roast": "Carbon dioxide! Helium would make yawning way funnier.",
+   "emoji": "🎈"
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "options": [
+    "Picasso",
+    "Van Gogh",
+    "Da Vinci"
+   ],
+   "answer": 2,
+   "roast": "Da Vinci! And she's still not telling us why she's smiling.",
+   "emoji": "🎨"
+  }
+ ]
+}

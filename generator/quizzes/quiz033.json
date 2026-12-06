@@ -1,0 +1,40 @@
+{
+ "hook": "Most people miss #2",
+ "hook_voice": "Stop scrolling! Most people miss number two.",
+ "seed": 33,
+ "questions": [
+  {
+   "q": "How many hours are in a day?",
+   "options": [
+    "12",
+    "24",
+    "36"
+   ],
+   "answer": 1,
+   "roast": "Twenty-four! Still not enough for one more episode.",
+   "emoji": "📺"
+  },
+  {
+   "q": "Which planet is called the Morning Star?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Jupiter"
+   ],
+   "answer": 0,
+   "roast": "Venus! Up early so you can hit snooze.",
+   "emoji": "✨"
+  },
+  {
+   "q": "What's a baby cat called?",
+   "options": [
+    "Puppy",
+    "Cub",
+    "Kitten"
+   ],
+   "answer": 2,
+   "roast": "Kitten! Tiny, fluffy, and already judging you.",
+   "emoji": "🐱"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "hook": "9 out of 10 fail this",
+ "hook_voice": "Stop scrolling! Nine out of ten people fail this one.",
+ "seed": 36,
+ "questions": [
+  {
+   "q": "What's the capital of Egypt?",
+   "options": [
+    "Giza",
+    "Luxor",
+    "Cairo"
+   ],
+   "answer": 2,
+   "roast": "Cairo! Pyramids next door and still stuck in traffic.",
+   "emoji": "🐪"
+  },
+  {
+   "q": "How many sides does a pentagon have?",
+   "options": [
+    "5",
+    "6",
+    "8"
+   ],
+   "answer": 0,
+   "roast": "Five! The Pentagon building is very on brand.",
+   "emoji": "🔷"
+  },
+  {
+   "q": "What's the main ingredient in guacamole?",
+   "options": [
+    "Tomato",
+    "Avocado",
+    "Pea"
+   ],
+   "answer": 1,
+   "roast": "Avocado! The reason your toast costs twelve dollars.",
+   "emoji": "🥑"
+  }
+ ]
+}

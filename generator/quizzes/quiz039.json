@@ -1,0 +1,40 @@
+{
+ "hook": "Most people get #3 wrong",
+ "hook_voice": "Stop scrolling! Most people get number three wrong.",
+ "seed": 39,
+ "questions": [
+  {
+   "q": "What's the capital of Germany?",
+   "options": [
+    "Berlin",
+    "Munich",
+    "Hamburg"
+   ],
+   "answer": 0,
+   "roast": "Berlin! Munich just throws the better party in October.",
+   "emoji": "🍺"
+  },
+  {
+   "q": "How many seconds are in a minute?",
+   "options": [
+    "100",
+    "60",
+    "30"
+   ],
+   "answer": 1,
+   "roast": "Sixty! Unless you're microwaving popcorn. Then it's forever.",
+   "emoji": "🍿"
+  },
+  {
+   "q": "Which shark is the biggest?",
+   "options": [
+    "Great white",
+    "Tiger shark",
+    "Whale shark"
+   ],
+   "answer": 2,
+   "roast": "Whale shark! Huge, but it only snacks on tiny plankton.",
+   "emoji": "🦈"
+  }
+ ]
+}
