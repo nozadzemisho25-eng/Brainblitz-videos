@@ -1,40 +1,81 @@
 {
- "hook": "Can you get 3 out of 3?",
- "hook_voice": "Stop scrolling! Can you get all three out of three?",
  "seed": 34,
+ "level": 34,
+ "hook": "#3 is a trap",
+ "like": true,
  "questions": [
   {
-   "q": "What's the longest river in Africa?",
+   "q": "What's the capital of New Zealand?",
    "options": [
-    "Congo",
-    "Niger",
-    "Nile"
-   ],
-   "answer": 2,
-   "roast": "The Nile! Basically Africa's longest water slide.",
-   "emoji": "🌊"
-  },
-  {
-   "q": "How many cents are in a dollar?",
-   "options": [
-    "100",
-    "50",
-    "1000"
-   ],
-   "answer": 0,
-   "roast": "One hundred! Sadly, none of them are in my wallet.",
-   "emoji": "💰"
-  },
-  {
-   "q": "Which organ pumps your blood?",
-   "options": [
-    "Lungs",
-    "Heart",
-    "Liver"
+    "Auckland",
+    "Wellington",
+    "Christchurch"
    ],
    "answer": 1,
-   "roast": "The heart! Working overtime since day one, zero vacation.",
-   "emoji": "💓"
+   "reveal": "Wellington. Not Auckland."
+  },
+  {
+   "q": "Which planet is closest to Earth on average?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Mercury"
+   ],
+   "answer": 2,
+   "reveal": "Mercury! Not Venus."
+  },
+  {
+   "q": "You pass the person in 2nd place. What place are you?",
+   "options": [
+    "1st",
+    "2nd",
+    "3rd"
+   ],
+   "answer": 1,
+   "reveal": "2nd! You took their spot."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-four. Number three is a trap. What's the capital of New Zealand?",
+  "[confident] Wellington. Not Auckland.",
+  "[curious] Which planet is closest to Earth on average?",
+  "[surprised] Mercury! Not Venus.",
+  "[mischievous] Last one. You pass the person in second place. What place are you?",
+  "[laughs] Second! You took their spot. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-five is harder."
+ ],
+ "el": {
+  "file": "voice/quiz034.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    4.84
+   ],
+   [
+    5.04,
+    6.88
+   ],
+   [
+    7.12,
+    9.64
+   ],
+   [
+    9.84,
+    11.64
+   ],
+   [
+    11.84,
+    15.88
+   ],
+   [
+    16.08,
+    20.04
+   ],
+   [
+    20.24,
+    25.76
+   ]
+  ]
+ }
 }

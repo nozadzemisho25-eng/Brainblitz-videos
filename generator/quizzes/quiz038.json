@@ -1,40 +1,81 @@
 {
- "hook": "Only 2% get all 3",
- "hook_voice": "Stop scrolling! Only two percent of people get all three.",
  "seed": 38,
+ "level": 38,
+ "hook": "Geniuses only",
+ "like": true,
  "questions": [
   {
-   "q": "How many sides does an octagon have?",
+   "q": "What's the capital of Morocco?",
    "options": [
-    "6",
-    "8",
-    "10"
+    "Casablanca",
+    "Rabat",
+    "Marrakesh"
    ],
    "answer": 1,
-   "roast": "Eight! Every stop sign has been yelling it for years.",
-   "emoji": "🛑"
+   "reveal": "Rabat."
   },
   {
-   "q": "Which gas do humans breathe out?",
+   "q": "About how many bones is a baby born with?",
    "options": [
-    "Carbon dioxide",
-    "Oxygen",
-    "Helium"
+    "206",
+    "About 300",
+    "About 100"
    ],
-   "answer": 0,
-   "roast": "Carbon dioxide! Helium would make yawning way funnier.",
-   "emoji": "🎈"
+   "answer": 1,
+   "reveal": "About 300. They fuse later."
   },
   {
-   "q": "Who painted the Mona Lisa?",
+   "q": "Which has more surface area?",
    "options": [
-    "Picasso",
-    "Van Gogh",
-    "Da Vinci"
+    "Pluto",
+    "Russia",
+    "Same"
    ],
-   "answer": 2,
-   "roast": "Da Vinci! And she's still not telling us why she's smiling.",
-   "emoji": "🎨"
+   "answer": 1,
+   "reveal": "Russia! Bigger than all of Pluto."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-eight. Geniuses only. Let's go. What's the capital of Morocco?",
+  "[confident] Rabat.",
+  "[curious] About how many bones is a baby born with?",
+  "[impressed] About three hundred. They fuse later.",
+  "[mischievous] Last one. Which has more surface area: Pluto, or Russia?",
+  "[surprised] Russia! Bigger than all of Pluto. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-nine is harder."
+ ],
+ "el": {
+  "file": "voice/quiz038.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    5.4
+   ],
+   [
+    5.6,
+    6.4
+   ],
+   [
+    6.64,
+    9.16
+   ],
+   [
+    9.36,
+    11.6
+   ],
+   [
+    11.84,
+    16.32
+   ],
+   [
+    16.36,
+    20.48
+   ],
+   [
+    20.493,
+    25.76
+   ]
+  ]
+ }
 }

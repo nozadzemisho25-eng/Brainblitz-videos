@@ -111,6 +111,15 @@ class Scene:
         hh = 50 if big else 35
         d.rounded_rectangle([W // 2 - tw / 2 - 34 + ox, 425 - hh, W // 2 + tw / 2 + 34 + ox, 425 + hh], hh, fill=tc, outline=DARK, width=6)
         d.text((W // 2 + ox, 426), tag.upper(), font=ft, fill=(255, 255, 255) if (big and tc == RED) else (15, 15, 18), anchor="mm")
+        # like ask on the last reveal: pulsing "GOT IT? 👍 LIKE" pill over the tag
+        if phase == "reveal" and qi == s.n - 1 and s.cfg.get("like") and t > 0.35:
+            p = 1 + 0.05 * np.sin((t - 0.35) * 9); a = ease((t - 0.35) / 0.2)
+            fl = font(int(62 * p), "Black"); txt = "GOT IT?  HIT LIKE"; tw2 = d.textlength(txt, font=fl)
+            hw, hh2 = tw2 / 2 + 110 * p, 58 * p; cy = 425 + int((1 - a) * 30)
+            d.rounded_rectangle([W // 2 - hw, cy - hh2, W // 2 + hw, cy + hh2], int(hh2), fill=(30, 140, 255), outline=DARK, width=7)
+            th = emoji("👍", int(80 * p)); ex = int(W // 2 - hw + 30 * p)
+            d.text((ex + th.width + 18 + tw2 / 2, cy + 2), txt, font=fl, fill=WHITE, anchor="mm")
+            im.alpha_composite(th, (ex, int(cy - th.height / 2))) if im.mode == "RGBA" else im.paste(th, (ex, int(cy - th.height / 2)), th)
         # question, word by word
         fq = font(82, "Black"); words = it["q"].split(); lines = wrap(d, it["q"], fq, 930)
         y0 = 700 - (len(lines) - 1) * 52; wi = 0

@@ -1,40 +1,81 @@
 {
- "hook": "Most people get #3 wrong",
- "hook_voice": "Stop scrolling! Most people get number three wrong.",
  "seed": 39,
+ "level": 39,
+ "hook": "99% fail #3",
+ "like": true,
  "questions": [
   {
-   "q": "What's the capital of Germany?",
+   "q": "Which is the deepest ocean?",
    "options": [
-    "Berlin",
-    "Munich",
-    "Hamburg"
-   ],
-   "answer": 0,
-   "roast": "Berlin! Munich just throws the better party in October.",
-   "emoji": "🍺"
-  },
-  {
-   "q": "How many seconds are in a minute?",
-   "options": [
-    "100",
-    "60",
-    "30"
-   ],
-   "answer": 1,
-   "roast": "Sixty! Unless you're microwaving popcorn. Then it's forever.",
-   "emoji": "🍿"
-  },
-  {
-   "q": "Which shark is the biggest?",
-   "options": [
-    "Great white",
-    "Tiger shark",
-    "Whale shark"
+    "Atlantic",
+    "Indian",
+    "Pacific"
    ],
    "answer": 2,
-   "roast": "Whale shark! Huge, but it only snacks on tiny plankton.",
-   "emoji": "🦈"
+   "reveal": "The Pacific."
+  },
+  {
+   "q": "About how many Earths fit inside the Sun?",
+   "options": [
+    "1,000",
+    "1 million",
+    "1 billion"
+   ],
+   "answer": 1,
+   "reveal": "About a million."
+  },
+  {
+   "q": "Which was invented first?",
+   "options": [
+    "Telephone",
+    "Fax machine",
+    "Lightbulb"
+   ],
+   "answer": 1,
+   "reveal": "The fax machine! Before the phone."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-nine. Ninety-nine percent fail number three. Which is the deepest ocean?",
+  "[confident] The Pacific.",
+  "[curious] About how many Earths fit inside the Sun?",
+  "[impressed] About a million.",
+  "[mischievous] Last one. Which was invented first: the telephone, the fax machine, or the lightbulb?",
+  "[surprised] The fax machine! Before the telephone. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level forty is harder."
+ ],
+ "el": {
+  "file": "voice/quiz039.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    5.96
+   ],
+   [
+    6.16,
+    7.2
+   ],
+   [
+    7.44,
+    10.04
+   ],
+   [
+    10.24,
+    11.56
+   ],
+   [
+    11.76,
+    17.28
+   ],
+   [
+    17.68,
+    21.88
+   ],
+   [
+    22.08,
+    27.36
+   ]
+  ]
+ }
 }

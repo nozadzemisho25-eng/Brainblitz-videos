@@ -1,40 +1,81 @@
 {
- "hook": "Most people miss #2",
- "hook_voice": "Stop scrolling! Most people miss number two.",
  "seed": 33,
+ "level": 33,
+ "hook": "Only 3% get #3",
+ "like": true,
  "questions": [
   {
-   "q": "How many hours are in a day?",
+   "q": "What's the smallest country in the world?",
    "options": [
-    "12",
-    "24",
-    "36"
+    "Monaco",
+    "Vatican City",
+    "Malta"
    ],
    "answer": 1,
-   "roast": "Twenty-four! Still not enough for one more episode.",
-   "emoji": "📺"
+   "reveal": "Vatican City."
   },
   {
-   "q": "Which planet is called the Morning Star?",
+   "q": "Which blood type can be given to anyone?",
    "options": [
-    "Venus",
-    "Mars",
-    "Jupiter"
+    "AB+",
+    "O−",
+    "A+"
    ],
-   "answer": 0,
-   "roast": "Venus! Up early so you can hit snooze.",
-   "emoji": "✨"
+   "answer": 1,
+   "reveal": "O negative. The universal donor."
   },
   {
-   "q": "What's a baby cat called?",
+   "q": "Cleopatra lived closer in time to…",
    "options": [
-    "Puppy",
-    "Cub",
-    "Kitten"
+    "The pyramids",
+    "The Moon landing",
+    "Same"
    ],
-   "answer": 2,
-   "roast": "Kitten! Tiny, fluffy, and already judging you.",
-   "emoji": "🐱"
+   "answer": 1,
+   "reveal": "The Moon landing! Wild, right?"
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-three. Only three percent get number three. What's the smallest country in the world?",
+  "[confident] Vatican City.",
+  "[curious] Which blood type can be given to anyone?",
+  "[impressed] O negative. The universal donor.",
+  "[mischievous] Last one. Cleopatra lived closer in time to... the pyramids, or the Moon landing?",
+  "[surprised] The Moon landing! Wild, right? Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-four is harder."
+ ],
+ "el": {
+  "file": "voice/quiz033.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    6.32
+   ],
+   [
+    6.56,
+    7.68
+   ],
+   [
+    7.92,
+    10.04
+   ],
+   [
+    10.24,
+    12.88
+   ],
+   [
+    13.12,
+    18.92
+   ],
+   [
+    19.12,
+    23.08
+   ],
+   [
+    23.28,
+    28.8
+   ]
+  ]
+ }
 }

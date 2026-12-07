@@ -1,40 +1,81 @@
 {
- "hook": "Bet you can't get #1",
- "hook_voice": "Stop scrolling! I bet you can't get number one.",
  "seed": 37,
+ "level": 37,
+ "hook": "#3 breaks brains",
+ "like": true,
  "questions": [
   {
-   "q": "At what °C does water freeze?",
+   "q": "What's the capital of Switzerland?",
    "options": [
-    "32",
-    "10",
-    "0"
+    "Zurich",
+    "Geneva",
+    "Bern"
    ],
    "answer": 2,
-   "roast": "Zero! Thirty-two is just Fahrenheit showing off.",
-   "emoji": "🧊"
+   "reveal": "Bern."
   },
   {
-   "q": "Which country is home to kangaroos?",
+   "q": "How long does sunlight take to reach Earth?",
    "options": [
-    "Australia",
-    "Austria",
-    "Brazil"
-   ],
-   "answer": 0,
-   "roast": "Australia! Austria has mountains, not boxing kangaroos.",
-   "emoji": "🦘"
-  },
-  {
-   "q": "Which is the coldest continent?",
-   "options": [
-    "Asia",
-    "Antarctica",
-    "Europe"
+    "8 seconds",
+    "8 minutes",
+    "8 hours"
    ],
    "answer": 1,
-   "roast": "Antarctica! Penguins wear tuxedos there for a reason.",
-   "emoji": "🐧"
+   "reveal": "About 8 minutes."
+  },
+  {
+   "q": "Were mammoths still alive when the pyramids were built?",
+   "options": [
+    "Yes",
+    "No",
+    "Only fossils"
+   ],
+   "answer": 0,
+   "reveal": "Yes! On a tiny Arctic island."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-seven. Number three breaks brains. What's the capital of Switzerland?",
+  "[confident] Bern.",
+  "[curious] How long does sunlight take to reach Earth?",
+  "[impressed] About eight minutes.",
+  "[mischievous] Last one. Were mammoths still alive when the pyramids were built?",
+  "[surprised] Yes! On a tiny Arctic island. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-eight is harder."
+ ],
+ "el": {
+  "file": "voice/quiz037.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    5.36
+   ],
+   [
+    5.52,
+    6.24
+   ],
+   [
+    6.48,
+    8.72
+   ],
+   [
+    8.88,
+    10.24
+   ],
+   [
+    10.4,
+    14.2
+   ],
+   [
+    14.4,
+    18.28
+   ],
+   [
+    18.48,
+    23.76
+   ]
+  ]
+ }
 }

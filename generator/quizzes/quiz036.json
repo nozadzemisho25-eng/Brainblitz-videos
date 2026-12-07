@@ -1,40 +1,81 @@
 {
- "hook": "9 out of 10 fail this",
- "hook_voice": "Stop scrolling! Nine out of ten people fail this one.",
  "seed": 36,
+ "level": 36,
+ "hook": "Nobody gets #3",
+ "like": true,
  "questions": [
   {
-   "q": "What's the capital of Egypt?",
+   "q": "What's the capital of Brazil?",
    "options": [
-    "Giza",
-    "Luxor",
-    "Cairo"
+    "Rio",
+    "São Paulo",
+    "Brasília"
    ],
    "answer": 2,
-   "roast": "Cairo! Pyramids next door and still stuck in traffic.",
-   "emoji": "🐪"
+   "reveal": "Brasília."
   },
   {
-   "q": "How many sides does a pentagon have?",
+   "q": "Which of these mammals lays eggs?",
    "options": [
-    "5",
-    "6",
-    "8"
-   ],
-   "answer": 0,
-   "roast": "Five! The Pentagon building is very on brand.",
-   "emoji": "🔷"
-  },
-  {
-   "q": "What's the main ingredient in guacamole?",
-   "options": [
-    "Tomato",
-    "Avocado",
-    "Pea"
+    "Otter",
+    "Platypus",
+    "Bat"
    ],
    "answer": 1,
-   "roast": "Avocado! The reason your toast costs twelve dollars.",
-   "emoji": "🥑"
+   "reveal": "The platypus."
+  },
+  {
+   "q": "When was Nintendo founded?",
+   "options": [
+    "1889",
+    "1977",
+    "1985"
+   ],
+   "answer": 0,
+   "reveal": "1889! They made playing cards."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-six. Nobody gets number three. What's the capital of Brazil?",
+  "[confident] Brasília.",
+  "[curious] Which of these mammals lays eggs?",
+  "[impressed] The platypus.",
+  "[mischievous] Last one. When was Nintendo founded?",
+  "[surprised] Eighteen eighty-nine! They made playing cards. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-seven is harder."
+ ],
+ "el": {
+  "file": "voice/quiz036.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    5.08
+   ],
+   [
+    5.28,
+    6.16
+   ],
+   [
+    6.4,
+    8.32
+   ],
+   [
+    8.48,
+    9.88
+   ],
+   [
+    9.92,
+    12.64
+   ],
+   [
+    12.8,
+    17.08
+   ],
+   [
+    17.28,
+    22.72
+   ]
+  ]
+ }
 }

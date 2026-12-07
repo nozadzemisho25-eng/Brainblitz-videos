@@ -1,40 +1,81 @@
 {
- "hook": "Only 1% get all 3 right",
- "hook_voice": "Stop scrolling! Only one percent of people get all three right.",
  "seed": 32,
+ "level": 32,
+ "hook": "90% fail #3",
+ "like": true,
  "questions": [
   {
-   "q": "What's the capital of Spain?",
+   "q": "Which country has the most lakes?",
    "options": [
-    "Barcelona",
-    "Madrid",
-    "Seville"
+    "Russia",
+    "Canada",
+    "USA"
    ],
    "answer": 1,
-   "roast": "Madrid! Barcelona fans, please put down the pitchforks.",
-   "emoji": "⚽"
+   "reveal": "Canada. Over half the world's lakes."
   },
   {
-   "q": "How many sides does a triangle have?",
+   "q": "On Venus, which is longer?",
    "options": [
-    "3",
-    "4",
-    "5"
+    "A day",
+    "A year",
+    "Same"
    ],
    "answer": 0,
-   "roast": "Three! It's literally in the name, my friend.",
-   "emoji": "📐"
+   "reveal": "A day! Longer than its whole year."
   },
   {
-   "q": "Which animal has a trunk?",
+   "q": "A bat and ball cost $1.10. The bat costs $1 more. The ball?",
    "options": [
-    "Rhino",
-    "Hippo",
-    "Elephant"
+    "10¢",
+    "5¢",
+    "1¢"
    ],
-   "answer": 2,
-   "roast": "Elephant! The only nose that doubles as a garden hose.",
-   "emoji": "🐘"
+   "answer": 1,
+   "reveal": "5 cents! Not 10."
   }
- ]
+ ],
+ "script_lines": [
+  "[excited] Level thirty-two. Ninety percent of people fail number three. Which country has the most lakes?",
+  "[impressed] Canada. More than half the world's lakes.",
+  "[curious] On Venus, which is longer?",
+  "[surprised] A day! Longer than its whole year.",
+  "[mischievous] Last one. A bat and a ball cost a dollar ten. The bat costs a dollar more. How much is the ball?",
+  "[laughs] Five cents! Not ten. Got it? Hit like.",
+  "[confident] Got all three? Subscribe. You're in the top ten percent. [playful] Level thirty-three is harder."
+ ],
+ "el": {
+  "file": "voice/quiz032.mp3",
+  "speed": 1.15,
+  "segments": [
+   [
+    0.0,
+    6.52
+   ],
+   [
+    6.72,
+    9.6
+   ],
+   [
+    9.84,
+    11.72
+   ],
+   [
+    11.92,
+    14.68
+   ],
+   [
+    14.88,
+    21.6
+   ],
+   [
+    21.76,
+    25.96
+   ],
+   [
+    26.16,
+    31.6
+   ]
+  ]
+ }
 }

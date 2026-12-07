@@ -7,6 +7,7 @@
 - Every video is a LEVEL (level = video number). Hook pill on Q1 e.g. "90% fail #3". Voice opens "Level N. ..." and ends "Got all three? Subscribe. You're in the top ten percent. Level N+1 is harder."
 - el.lines = 7 lines (q1, r1, q2, r2, q3, r3, end) whose tokens match the words list 1:1; prefix a token with ~ to cut it from the video.
 - Render: `BB_TIMER=1.5 python3 generator/quiz_v5.py generator/quizzes/quiz027.json brainblitz_027_v5.mp4`
+- Dec 7 2026: viewers said quizzes were too easy. Q1 medium, Q2 harder, Q3 a brutal trick/'wait, really?' question. Set "like": true in the JSON -> blue 'GOT IT? HIT LIKE' pill on the Q3 reveal; r3 voice line ends 'Got it? Hit like.' Render with BB_TIMER=1.6, speed 1.15. Fetch audio via REST: generator/../work fetch = POST repos/.../actions/workflows/fetch-audio.yml/dispatches (gh GraphQL is blocked).
 - Free ElevenLabs = 10k credits/month, about 420 per video. Keep scripts tight (target ~22-25s video).
 
 ---
