@@ -1,5 +1,12 @@
 # Brain Blitz weekly batch
 
+## GROWTH NOTES (Dec 8 2026) — read before the next batch
+- Stats so far: every Short lands 400–1,400 views whatever the style (v2/v3/v5), so the cap is the Shorts test batch, not the look. Subs come from almost every Short (39 subs on Dec 8).
+- Next batch (Level 40+): aim for 18–22s (Level 31–39 ran 27–34s). Cut the spoken "Level N" intro, keep it only as the badge. Q1 readable at frame 0.
+- YouTube TITLE = the curiosity question from Q3, not "Level N", e.g. "Were mammoths alive when the pyramids were built? 🤯 #quiz". The Level number stays in the description and on the badge.
+- Posting-time test from Dec 9: odd slot at 03:30 Tbilisi (23:30 UTC = 6:30pm US Eastern), even slot at 19:00 Tbilisi. Compare views after 48h before choosing slots for the next batch.
+- Dec 8: the ElevenLabs connector only exposed agent tools (no speech generation), so new voiceovers weren't possible that session.
+
 ## CURRENT STYLE: v5 "level" edition (Dec 5 2026) — use generator/quiz_v5.py
 - Voice: ElevenLabs Adam (voice_id pNInz6obpgDQGcFmaJgB, model eleven_v4, generations_count 1) with emotion tags ([excited], [laughs], [surprised]...). The whole video is ONE speech call; word timings from the run status go into the quiz JSON under "el".
 - Get the mp3 into the repo: dispatch .github/workflows/fetch-audio.yml (inputs url = ElevenLabs media url, path = voice/quizNNN.mp3), then pull. Dispatch ONE AT A TIME and wait for each to finish (GitHub cancels a second queued run).
