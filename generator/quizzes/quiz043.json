@@ -1,0 +1,40 @@
+{
+ "hook": "Most people miss #3",
+ "hook_voice": "Stop scrolling! Most people miss number three.",
+ "seed": 43,
+ "questions": [
+  {
+   "q": "How many days is one Earth year?",
+   "options": [
+    "360",
+    "365",
+    "400"
+   ],
+   "answer": 1,
+   "roast": "Three hundred sixty-five! Plus a quarter, just to be annoying.",
+   "emoji": "🌍"
+  },
+  {
+   "q": "What's the largest land animal?",
+   "options": [
+    "Rhino",
+    "Hippo",
+    "Elephant"
+   ],
+   "answer": 2,
+   "roast": "Elephant! Six tonnes, and still scared of bees.",
+   "emoji": "🐘"
+  },
+  {
+   "q": "What's the capital of Portugal?",
+   "options": [
+    "Lisbon",
+    "Porto",
+    "Madrid"
+   ],
+   "answer": 0,
+   "roast": "Lisbon! Porto has the wine, Lisbon has the paperwork.",
+   "emoji": "🍷"
+  }
+ ]
+}

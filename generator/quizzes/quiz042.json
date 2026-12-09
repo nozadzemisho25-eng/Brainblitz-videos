@@ -1,0 +1,40 @@
+{
+ "hook": "Geniuses get #3",
+ "hook_voice": "Stop scrolling! Only geniuses get number three.",
+ "seed": 42,
+ "questions": [
+  {
+   "q": "What's the largest bird in the world?",
+   "options": [
+    "Emu",
+    "Condor",
+    "Ostrich"
+   ],
+   "answer": 2,
+   "roast": "Ostrich! Its eye is bigger than its brain. Relatable.",
+   "emoji": "👀"
+  },
+  {
+   "q": "What's the capital of South Korea?",
+   "options": [
+    "Seoul",
+    "Busan",
+    "Tokyo"
+   ],
+   "answer": 0,
+   "roast": "Seoul! Busan gets the beaches, Seoul gets the title.",
+   "emoji": "🌆"
+  },
+  {
+   "q": "Which country invented paper?",
+   "options": [
+    "Egypt",
+    "China",
+    "Greece"
+   ],
+   "answer": 1,
+   "roast": "China! So yes, your homework is their fault.",
+   "emoji": "📜"
+  }
+ ]
+}

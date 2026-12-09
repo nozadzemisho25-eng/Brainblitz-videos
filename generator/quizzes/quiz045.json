@@ -1,0 +1,40 @@
+{
+ "hook": "Only 5% get all 3",
+ "hook_voice": "Stop scrolling! Only five percent of people get all three right.",
+ "seed": 45,
+ "questions": [
+  {
+   "q": "What's the largest moon of Saturn?",
+   "options": [
+    "Titan",
+    "Europa",
+    "Io"
+   ],
+   "answer": 0,
+   "roast": "Titan! It's bigger than the planet Mercury. Show-off.",
+   "emoji": "🪐"
+  },
+  {
+   "q": "What's the capital of Ireland?",
+   "options": [
+    "Cork",
+    "Belfast",
+    "Dublin"
+   ],
+   "answer": 2,
+   "roast": "Dublin! Belfast is Northern Ireland. Nice try though!",
+   "emoji": "🍀"
+  },
+  {
+   "q": "Most common element in the universe?",
+   "options": [
+    "Oxygen",
+    "Hydrogen",
+    "Carbon"
+   ],
+   "answer": 1,
+   "roast": "Hydrogen! The universe's favourite ingredient, by a mile.",
+   "emoji": "✨"
+  }
+ ]
+}

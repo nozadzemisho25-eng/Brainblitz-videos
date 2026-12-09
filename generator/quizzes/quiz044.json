@@ -1,0 +1,40 @@
+{
+ "hook": "Bet you miss #3",
+ "hook_voice": "Stop scrolling! I bet you miss number three.",
+ "seed": 44,
+ "questions": [
+  {
+   "q": "Which planet has the Great Red Spot?",
+   "options": [
+    "Jupiter",
+    "Mars",
+    "Saturn"
+   ],
+   "answer": 0,
+   "roast": "Jupiter! That storm is wider than Earth. Bring an umbrella.",
+   "emoji": "☔"
+  },
+  {
+   "q": "What's a baby goat called?",
+   "options": [
+    "Calf",
+    "Foal",
+    "Kid"
+   ],
+   "answer": 2,
+   "roast": "Kid! So technically goats have kids too.",
+   "emoji": "🐐"
+  },
+  {
+   "q": "Which country has the longest coastline?",
+   "options": [
+    "Russia",
+    "Canada",
+    "Australia"
+   ],
+   "answer": 1,
+   "roast": "Canada! So much beach, so little sunbathing weather.",
+   "emoji": "🍁"
+  }
+ ]
+}

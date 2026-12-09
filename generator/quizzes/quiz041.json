@@ -1,0 +1,40 @@
+{
+ "hook": "Only 1 in 5 get all 3",
+ "hook_voice": "Stop scrolling! Only one in five people get all three right.",
+ "seed": 41,
+ "questions": [
+  {
+   "q": "Which metal is steel mostly made of?",
+   "options": [
+    "Copper",
+    "Iron",
+    "Tin"
+   ],
+   "answer": 1,
+   "roast": "Iron! Steel is basically iron that went to the gym.",
+   "emoji": "💪"
+  },
+  {
+   "q": "What's the capital of Argentina?",
+   "options": [
+    "Buenos Aires",
+    "Santiago",
+    "Lima"
+   ],
+   "answer": 0,
+   "roast": "Buenos Aires! Santiago is next door in Chile. Close though!",
+   "emoji": "💃"
+  },
+  {
+   "q": "Which of these can live the longest?",
+   "options": [
+    "Elephant",
+    "Parrot",
+    "Tortoise"
+   ],
+   "answer": 2,
+   "roast": "Tortoise! Over one hundred fifty years. Slow and steady wins.",
+   "emoji": "🐢"
+  }
+ ]
+}

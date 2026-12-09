@@ -1,0 +1,40 @@
+{
+ "hook": "90% miss #2",
+ "hook_voice": "Stop scrolling! Ninety percent of people miss number two.",
+ "seed": 40,
+ "questions": [
+  {
+   "q": "How many moons does Mars have?",
+   "options": [
+    "2",
+    "0",
+    "1"
+   ],
+   "answer": 0,
+   "roast": "Two! Phobos and Deimos, basically space potatoes.",
+   "emoji": "🥔"
+  },
+  {
+   "q": "How many arms does a starfish usually have?",
+   "options": [
+    "4",
+    "5",
+    "8"
+   ],
+   "answer": 1,
+   "roast": "Five! Built for the world's best high five.",
+   "emoji": "🌟"
+  },
+  {
+   "q": "What's the capital of Kenya?",
+   "options": [
+    "Mombasa",
+    "Kampala",
+    "Nairobi"
+   ],
+   "answer": 2,
+   "roast": "Nairobi! Mombasa is just where the beach holidays happen.",
+   "emoji": "🦁"
+  }
+ ]
+}
